@@ -193,7 +193,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
       primaryCta: 'Lihat Portofolio',
       secondaryCta: 'Folder Google Drive',
       printBtn: 'Cetak Profil',
-      sceneHint: 'Geser untuk memutar, atau klik untuk memicu rana',
+      sceneHint: 'Geser untuk memutar, atau klik untuk sentuhan pena',
       stats: [
         { value: 'Sejak 2020', label: 'Pengalaman' },
         { value: 'BNSP Madya', label: 'Desainer Multimedia' },
@@ -504,7 +504,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
       primaryCta: 'View Portfolio',
       secondaryCta: 'Google Drive Folder',
       printBtn: 'Print Profile',
-      sceneHint: 'Drag to rotate, or click to trigger shutter',
+      sceneHint: 'Drag to rotate, or click for a stylus pulse',
       stats: [
         { value: 'Since 2020', label: 'Experience' },
         { value: 'BNSP Mid-Level', label: 'Multimedia Designer' },
