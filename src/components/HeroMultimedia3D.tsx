@@ -1,10 +1,49 @@
-import { useEffect, useRef } from 'react';
+import { Component, useEffect, useRef, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 interface HeroMultimedia3DProps {
   theme: 'light' | 'dark';
   className?: string;
+}
+
+class Hero3DErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
+/** Cross-browser rounded rectangle path helper (avoids ctx.roundRect incompatibilities). */
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void {
+  const radius = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+  ctx.lineTo(x + radius, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
 }
 
 const _dummy = new THREE.Object3D();
@@ -176,8 +215,7 @@ function createMainCanvasTexture(maxAnisotropy: number, isDark: boolean): THREE.
     ctx.fillStyle = isDark ? 'rgba(9, 44, 47, 0.72)' : 'rgba(255, 255, 255, 0.76)';
     ctx.strokeStyle = isDark ? 'rgba(77, 196, 178, 0.55)' : 'rgba(12, 92, 96, 0.25)';
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(px, py, pw, ph, 14);
+    drawRoundedRect(ctx, px, py, pw, ph, 14);
     ctx.fill();
     ctx.stroke();
 
@@ -187,14 +225,12 @@ function createMainCanvasTexture(maxAnisotropy: number, isDark: boolean): THREE.
     const gap = 10;
     row1.forEach((col, i) => {
       ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.roundRect(px + 20 + i * (sw + gap), py + 16, sw, 26, 5);
+      drawRoundedRect(ctx, px + 20 + i * (sw + gap), py + 16, sw, 26, 5);
       ctx.fill();
     });
     row2.forEach((col, i) => {
       ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.roundRect(px + 20 + i * (sw + gap), py + 50, sw, 26, 5);
+      drawRoundedRect(ctx, px + 20 + i * (sw + gap), py + 50, sw, 26, 5);
       ctx.fill();
     });
   }
@@ -249,13 +285,11 @@ function createTimelineCanvasTexture(maxAnisotropy: number, isDark: boolean): TH
     ];
     sliders.forEach((s) => {
       ctx.fillStyle = isDark ? 'rgba(238, 248, 246, 0.22)' : 'rgba(12, 92, 96, 0.16)';
-      ctx.beginPath();
-      ctx.roundRect(sx, s.y, 210, 10, 5);
+      drawRoundedRect(ctx, sx, s.y, 210, 10, 5);
       ctx.fill();
 
       ctx.fillStyle = s.col;
-      ctx.beginPath();
-      ctx.roundRect(sx, s.y, 210 * s.val, 10, 5);
+      drawRoundedRect(ctx, sx, s.y, 210 * s.val, 10, 5);
       ctx.fill();
 
       ctx.fillStyle = '#EEF8F6';
@@ -267,8 +301,7 @@ function createTimelineCanvasTexture(maxAnisotropy: number, isDark: boolean): TH
     // Bottom media player bar
     const by = 404;
     ctx.fillStyle = isDark ? 'rgba(7, 36, 39, 0.65)' : 'rgba(255, 255, 255, 0.65)';
-    ctx.beginPath();
-    ctx.roundRect(56, by - 36, w - 112, 86, 16);
+    drawRoundedRect(ctx, 56, by - 36, w - 112, 86, 16);
     ctx.fill();
 
     // Play triangle
@@ -282,16 +315,14 @@ function createTimelineCanvasTexture(maxAnisotropy: number, isDark: boolean): TH
 
     // Timeline bar track
     ctx.fillStyle = isDark ? 'rgba(238, 248, 246, 0.22)' : 'rgba(12, 92, 96, 0.20)';
-    ctx.beginPath();
-    ctx.roundRect(156, by + 2, 392, 10, 5);
+    drawRoundedRect(ctx, 156, by + 2, 392, 10, 5);
     ctx.fill();
 
     const pGrad = ctx.createLinearGradient(156, 0, 390, 0);
     pGrad.addColorStop(0, '#289C8C');
     pGrad.addColorStop(1, '#E46C50');
     ctx.fillStyle = pGrad;
-    ctx.beginPath();
-    ctx.roundRect(156, by + 2, 232, 10, 5);
+    drawRoundedRect(ctx, 156, by + 2, 232, 10, 5);
     ctx.fill();
 
     // Playhead dot
@@ -421,7 +452,7 @@ function createGradientTube(
   return geo;
 }
 
-export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProps) {
+function HeroMultimedia3DInner({ theme, className = '' }: HeroMultimedia3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef(theme);
   themeRef.current = theme;
@@ -435,38 +466,45 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    let renderer: THREE.WebGLRenderer;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    let frameId = 0;
+    let disposed = false;
+    let cleanupListeners = () => {};
+
+    const geometries: THREE.BufferGeometry[] = [];
+    const materials: THREE.Material[] = [];
+    const textures: THREE.Texture[] = [];
+
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: !isSoftwareGl,
         alpha: true,
         powerPreference: 'high-performance',
       });
-    } catch {
-      return;
-    }
 
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
 
-    const width = Math.max(container.clientWidth, 260);
-    const height = Math.max(container.clientHeight, 260);
-    renderer.setSize(width, height, false);
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.domElement.style.display = 'block';
-    container.appendChild(renderer.domElement);
+      const width = Math.max(container.clientWidth, 260);
+      const height = Math.max(container.clientHeight, 260);
+      renderer.setSize(width, height, false);
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
+      container.appendChild(renderer.domElement);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
-    camera.position.set(0, 0.2, 7.6);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 50);
+      camera.position.set(0, 0.2, 7.6);
 
     // Studio IBL environment for brushed titanium, coral accents, and glass speculars
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+    envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
@@ -486,11 +524,6 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
     nibSparkLight.position.set(-0.55, -0.58, 0.65);
     scene.add(nibSparkLight);
 
-    // Disposable resource tracking
-    const geometries: THREE.BufferGeometry[] = [];
-    const materials: THREE.Material[] = [];
-    const textures: THREE.Texture[] = [];
-
     const trackGeo = <T extends THREE.BufferGeometry>(g: T): T => {
       geometries.push(g);
       return g;
@@ -504,7 +537,7 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
       return t;
     };
 
-    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const maxAniso = Math.min(Math.max(renderer.capabilities.getMaxAnisotropy() || 1, 1), 8);
     const mainCanvasLightTex = trackTex(createMainCanvasTexture(maxAniso, false));
     const mainCanvasDarkTex = trackTex(createMainCanvasTexture(maxAniso, true));
     const timelineLightTex = trackTex(createTimelineCanvasTexture(maxAniso, false));
@@ -533,7 +566,8 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
         color: 0x9ec0be,
         metalness: 0.92,
         roughness: 0.22,
-        anisotropy: 0.72,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.22,
       }),
     );
 
@@ -643,8 +677,8 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
     const bezierTubeMat = trackMat(
       new THREE.MeshStandardMaterial({
         vertexColors: true,
-        emissive: 0xffffff,
-        emissiveIntensity: 0.35,
+        emissive: 0x165e62,
+        emissiveIntensity: 0.25,
         metalness: 0.1,
         roughness: 0.22,
         toneMapped: false,
@@ -1077,12 +1111,14 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
     let velY = 0;
     let pulse = 0;
 
+    const domEl = renderer.domElement;
+
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
       pointerDownX = e.clientX;
       pointerDownY = e.clientY;
       dragDist = 0;
-      renderer.domElement.setPointerCapture?.(e.pointerId);
+      domEl.setPointerCapture?.(e.pointerId);
     };
 
     const onPointerMoveLocal = (e: PointerEvent) => {
@@ -1101,22 +1137,37 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
     const onPointerUp = (e: PointerEvent) => {
       if (!isDragging) return;
       isDragging = false;
-      renderer.domElement.releasePointerCapture?.(e.pointerId);
+      domEl.releasePointerCapture?.(e.pointerId);
       // Short click triggers stylus contact pulse
       if (dragDist < 8) {
         pulse = 1.0;
       }
     };
 
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointermove', onPointerMoveLocal);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
-    renderer.domElement.addEventListener('pointercancel', onPointerUp);
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      disposed = true;
+      cancelAnimationFrame(frameId);
+      clearTimeout(frameId);
+    };
+    domEl.addEventListener('pointerdown', onPointerDown);
+    domEl.addEventListener('pointermove', onPointerMoveLocal);
+    domEl.addEventListener('pointerup', onPointerUp);
+    domEl.addEventListener('pointercancel', onPointerUp);
+    domEl.addEventListener('webglcontextlost', onContextLost);
+
+    cleanupListeners = () => {
+      domEl.removeEventListener('pointerdown', onPointerDown);
+      domEl.removeEventListener('pointermove', onPointerMoveLocal);
+      domEl.removeEventListener('pointerup', onPointerUp);
+      domEl.removeEventListener('pointercancel', onPointerUp);
+      domEl.removeEventListener('webglcontextlost', onContextLost);
+    };
 
     // ResizeObserver
-    const resizeObserver = new ResizeObserver((entries) => {
+    resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
-      if (!entry) return;
+      if (!entry || !renderer || disposed) return;
       const w = Math.max(Math.round(entry.contentRect.width), 200);
       const h = Math.max(Math.round(entry.contentRect.height), 200);
       camera.aspect = w / h;
@@ -1181,16 +1232,15 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
     };
 
     // Animation loop (paced on software WebGL)
-    let frameId = 0;
-    let disposed = false;
     let lastTime = performance.now();
     let elapsed = 0;
 
     let currentRotX = 0.12;
     let currentRotY = -0.22;
 
+    const activeRenderer = renderer;
     function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
+      const gl = activeRenderer.getContext() as WebGL2RenderingContext;
       const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
       const poll = () => {
@@ -1277,7 +1327,13 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
       }
       moteInst.instanceMatrix.needsUpdate = true;
 
-      renderer.render(scene, camera);
+      try {
+        activeRenderer.render(scene, camera);
+      } catch (err) {
+        console.error('[HeroMultimedia3D] render error:', err);
+        disposed = true;
+        return;
+      }
 
       if (isSoftwareGl) afterDraw(tick);
       else frameId = requestAnimationFrame(tick);
@@ -1285,24 +1341,27 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
 
     syncTheme();
     tick();
+    } catch (err) {
+      console.error('[HeroMultimedia3D] init error:', err);
+    }
 
     return () => {
       disposed = true;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
-      resizeObserver.disconnect();
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointermove', onPointerMoveLocal);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      renderer.domElement.removeEventListener('pointercancel', onPointerUp);
+      resizeObserver?.disconnect();
+      cleanupListeners();
 
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
-      envTarget.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
+      envTarget?.dispose();
+      if (renderer) {
+        const el = renderer.domElement;
+        renderer.dispose();
+        if (el.parentNode === container) {
+          container.removeChild(el);
+        }
       }
     };
   }, []);
@@ -1313,5 +1372,13 @@ export function HeroMultimedia3D({ theme, className = '' }: HeroMultimedia3DProp
       aria-label="Interactive 3D stylus pen and floating canvas sculpture"
       className={`select-none touch-none ${className}`}
     />
+  );
+}
+
+export function HeroMultimedia3D(props: HeroMultimedia3DProps) {
+  return (
+    <Hero3DErrorBoundary>
+      <HeroMultimedia3DInner {...props} />
+    </Hero3DErrorBoundary>
   );
 }
