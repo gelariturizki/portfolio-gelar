@@ -73,6 +73,12 @@ export interface LocalizedContent {
     resetFilter: string;
     previewCta: string;
     previewAriaPrefix: string;
+    loadMore: string;
+    showLess: string;
+    showingPrefix: string;
+    showingOf: string;
+    showingSuffix: string;
+    remainingSuffix: string;
     categoryLabels: Record<FilterCategory, string>;
     modal: {
       loading: string;
@@ -269,6 +275,12 @@ export const COPY: Record<Lang, LocalizedContent> = {
       resetFilter: 'Reset Filter',
       previewCta: 'Pratinjau',
       previewAriaPrefix: 'Lihat pratinjau',
+      loadMore: 'Muat Lebih Banyak',
+      showLess: 'Tampilkan Lebih Sedikit',
+      showingPrefix: 'Menampilkan',
+      showingOf: 'dari',
+      showingSuffix: 'karya',
+      remainingSuffix: 'tersisa',
       categoryLabels: {
         Semua: 'Semua',
         'Desain & Fotografi': 'Desain & Fotografi',
@@ -574,6 +586,12 @@ export const COPY: Record<Lang, LocalizedContent> = {
       resetFilter: 'Reset Filter',
       previewCta: 'Preview',
       previewAriaPrefix: 'Preview',
+      loadMore: 'Load More',
+      showLess: 'Show Less',
+      showingPrefix: 'Showing',
+      showingOf: 'of',
+      showingSuffix: 'works',
+      remainingSuffix: 'remaining',
       categoryLabels: {
         Semua: 'All',
         'Desain & Fotografi': 'Design & Photo',

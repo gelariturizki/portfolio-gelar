@@ -124,6 +124,16 @@ export const CATEGORIES: FilterCategory[] = [
   'UI/UX & Profil',
 ];
 
+// 6 karya unggulan untuk tampilan awal arsip terkurasi
+export const FEATURED_PORTFOLIO_IDS: string[] = [
+  '1SGfRMO94L044MFNiPNprlf_IV_9imunt', // Logo Subang Command Center (Desain & Fotografi)
+  '1tjZePmHEoTh2hG-OX9TT1WrnY6ORZdq3', // Video Profil Pengadilan Negeri Subang (Video Instansi)
+  '1lI2AqCRDqd55MSSQrkblwuBbTIi_cFZw', // Senam Subang Ngabret — RANS Carnival (Event & Komersial)
+  '1Z8EJe9foD8jEDkBnmg2W9Wfgqx-W922D', // Logo ePresensi PPPK Kabupaten Subang (Desain & Fotografi)
+  '1vcGgQ7WfD9k9x2cWfo69xG6y44DZgteP', // Sound of War — Fotografi (Desain & Fotografi)
+  '1dppHGBOTGlPK7m9LOI7tJvrDa-YFAdTJ', // Flyer Katalog Underrated Player (Desain & Fotografi)
+];
+
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   // Desain & Fotografi (8)
   {

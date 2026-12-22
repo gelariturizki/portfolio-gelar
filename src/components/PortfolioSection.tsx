@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Search, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, Search, X } from 'lucide-react';
 import {
   CATEGORIES,
   DRIVE_FOLDER_URL,
+  FEATURED_PORTFOLIO_IDS,
   type FilterCategory,
 } from '../data/portfolio';
 import {
@@ -14,6 +15,9 @@ import {
 import { PortfolioCard } from './PortfolioCard';
 import { PortfolioModal } from './PortfolioModal';
 
+const INITIAL_VISIBLE_COUNT = 6;
+const LOAD_MORE_STEP = 6;
+
 interface PortfolioSectionProps {
   lang: Lang;
 }
@@ -21,6 +25,7 @@ interface PortfolioSectionProps {
 export function PortfolioSection({ lang }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
   const [modalIndex, setModalIndex] = useState<number | null>(null);
   const t = COPY[lang].portfolio;
 
@@ -42,7 +47,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return localizedItems.filter((item) => {
+    const matched = localizedItems.filter((item) => {
       const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
       const catLabel = getCategoryLabel(item.category, lang).toLowerCase();
       const matchQuery =
@@ -55,7 +60,26 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
         item.year.includes(q);
       return matchCat && matchQuery;
     });
+
+    if (activeCategory === 'Semua' && !q) {
+      const rankMap = new Map(FEATURED_PORTFOLIO_IDS.map((id, idx) => [id, idx]));
+      return [...matched].sort((a, b) => {
+        const ra = rankMap.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+        const rb = rankMap.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+        return ra - rb;
+      });
+    }
+
+    return matched;
   }, [localizedItems, activeCategory, searchQuery, lang]);
+
+  const visibleItems = useMemo(
+    () => filteredItems.slice(0, visibleCount),
+    [filteredItems, visibleCount],
+  );
+  const remainingCount = Math.max(0, filteredItems.length - visibleItems.length);
+  const canShowLess =
+    visibleCount > INITIAL_VISIBLE_COUNT && filteredItems.length > INITIAL_VISIBLE_COUNT;
 
   const handleSelectItem = (selectedId: string) => {
     const idx = filteredItems.findIndex((item) => item.id === selectedId);
@@ -107,6 +131,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
                   aria-selected={isActive}
                   onClick={() => {
                     setActiveCategory(cat);
+                    setVisibleCount(INITIAL_VISIBLE_COUNT);
                     setModalIndex(null);
                   }}
                   className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
@@ -140,6 +165,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
+                setVisibleCount(INITIAL_VISIBLE_COUNT);
                 setModalIndex(null);
               }}
               placeholder={t.searchPlaceholder}
@@ -174,6 +200,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
                 onClick={() => {
                   setSearchQuery('');
                   setActiveCategory('Semua');
+                  setVisibleCount(INITIAL_VISIBLE_COUNT);
                 }}
                 className="mt-4 inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-navy hover:bg-slate-50 dark:border-white/15 dark:bg-dark-surface dark:text-white dark:hover:bg-white/10 transition-colors"
               >
@@ -181,16 +208,56 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredItems.map((item) => (
-                <PortfolioCard
-                  key={item.id}
-                  item={item}
-                  lang={lang}
-                  onSelect={(selected) => handleSelectItem(selected.id)}
-                />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleItems.map((item) => (
+                  <PortfolioCard
+                    key={item.id}
+                    item={item}
+                    lang={lang}
+                    onSelect={(selected) => handleSelectItem(selected.id)}
+                  />
+                ))}
+              </div>
+
+              {(remainingCount > 0 || canShowLess) && (
+                <div className="mt-10 flex flex-col items-center gap-3">
+                  <p className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                    {t.showingPrefix} {visibleItems.length} {t.showingOf} {filteredItems.length}{' '}
+                    {t.showingSuffix}
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    {remainingCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleCount((prev) =>
+                            Math.min(prev + LOAD_MORE_STEP, filteredItems.length),
+                          )
+                        }
+                        className="inline-flex items-center gap-2 rounded-md border border-navy bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-light dark:border-gold dark:bg-gold dark:text-navy-deep dark:hover:bg-gold-light transition-colors"
+                      >
+                        <span>{t.loadMore}</span>
+                        <span className="font-mono text-xs tabular-nums opacity-85">
+                          ({remainingCount} {t.remainingSuffix})
+                        </span>
+                        <ChevronDown className="h-4 w-4" />
+                      </button>
+                    )}
+                    {canShowLess && (
+                      <button
+                        type="button"
+                        onClick={() => setVisibleCount(INITIAL_VISIBLE_COUNT)}
+                        className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy hover:bg-slate-50 dark:border-white/15 dark:bg-dark-card dark:text-white dark:hover:border-gold/50 dark:hover:bg-white/10 transition-colors"
+                      >
+                        <span>{t.showLess}</span>
+                        <ChevronUp className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
