@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Palette sampled from Logo_GR (#0C5C60, #289C8C, #E46C50) */
+  --color-navy: #0C5C60;
+  --color-navy-deep: #072A2D;
+  --color-navy-light: #117075;
+  --color-slate-brand: #155357;
+  --color-gold: #289C8C;
+  --color-gold-dark: #B84D34;
+  --color-gold-light: #4DC4B2;
+  --color-gold-soft: #EEF8F6;
+  --color-coral: #E46C50;
+  --color-coral-light: #EE8B73;
+  --color-surface-alt: #F3F7F7;
+  --color-dark-canvas: #06181A;
+  --color-dark-surface: #0A2225;
+  --color-dark-card: #0F2D30;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #162E30;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color: #E2EEEE;
+    background-color: #06181A;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E46C50;
+    outline-offset: 2px;
+  }
+}
+
+.hero-backdrop {
+  background-color: #F3F7F7;
+  background-image:
+    radial-gradient(62% 72% at 82% 38%, rgba(40, 156, 140, 0.13) 0%, rgba(40, 156, 140, 0) 72%),
+    radial-gradient(48% 58% at 10% 82%, rgba(228, 108, 80, 0.08) 0%, rgba(228, 108, 80, 0) 70%),
+    radial-gradient(circle at center, rgba(12, 92, 96, 0.11) 1px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .hero-backdrop {
+  background-color: #072A2D;
+  background-image:
+    radial-gradient(60% 70% at 80% 40%, rgba(40, 156, 140, 0.24) 0%, rgba(40, 156, 140, 0) 70%),
+    radial-gradient(45% 55% at 12% 84%, rgba(228, 108, 80, 0.11) 0%, rgba(228, 108, 80, 0) 68%),
+    radial-gradient(circle at center, rgba(77, 196, 178, 0.12) 1px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-custom-cursor,
+  .hero-custom-cursor a,
+  .hero-custom-cursor button,
+  .hero-custom-cursor canvas {
+    cursor: none;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0C5C60 !important;
+  }
+}
