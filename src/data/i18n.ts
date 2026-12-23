@@ -158,6 +158,15 @@ export interface LocalizedContent {
     emailSubjectPrefix: string;
     emailFallbackClient: string;
   };
+  clients: {
+    label: string;
+    note: string;
+  };
+  whatsappFab: {
+    label: string;
+    ariaLabel: string;
+    message: string;
+  };
   footer: {
     copyright: string;
     driveLink: string;
@@ -342,27 +351,32 @@ export const COPY: Record<Lang, LocalizedContent> = {
         {
           title: 'Sertifikasi Kompetensi BNSP',
           subtitle: 'Desainer Multimedia Madya (Intermediate Multimedia Designer)',
-          desc: 'Diterbitkan oleh LSP Digital Teknologi Informasi Indonesia (DITEKINDO). Berlaku 3 tahun sejak 23 Desember 2025.',
+          desc: 'Diterbitkan oleh LSP Digital Teknologi Informasi Indonesia (DITEKINDO).',
           details: [
-            { label: 'No. Sertifikat', value: '61929 2166 0 0006864 2025', copyable: true },
-            { label: 'No. Registrasi', value: 'TIK. 2324 04548 2025', copyable: true },
+            { label: 'Status', value: 'Terverifikasi & Aktif' },
+            { label: 'Masa Berlaku', value: '23 Des 2025 – 23 Des 2028' },
+            { label: 'No. Sertifikat', value: 'Terlampir pada dokumen penawaran resmi' },
           ],
         },
         {
           title: 'NIB Perorangan (OSS)',
-          subtitle: 'Skala Usaha Mikro — Terbit 23 Juni 2025',
-          desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain grafis dan komunikasi visual manual maupun digital (brand, logo, iklan, infografik, stasioneri). Risiko Rendah, status Terbit sejak Jan 2020.',
+          subtitle: 'Skala Usaha Mikro — Risiko Rendah',
+          desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain manual maupun digital (brand, logo, iklan, infografik, stasioneri).',
           details: [
-            { label: 'NIB', value: '2306250041213', copyable: true },
+            { label: 'Status', value: 'Terbit & Aktif (sejak Jan 2020)' },
             { label: 'KBLI 2025', value: '74192', copyable: true },
-            { label: 'No. Kegiatan', value: '202612-2312-0757-1223-916', copyable: true },
+            { label: 'Tanggal Terbit', value: '23 Juni 2025' },
+            { label: 'Nomor NIB', value: 'Terlampir pada dokumen penawaran resmi' },
           ],
         },
         {
           title: 'Akun INAPROC / LPSE',
           subtitle: 'Pelaku Usaha / Penyedia Non-ASN',
           desc: 'Terdaftar pada Manajemen Akun INAPROC (akun.inaproc.id) dan siap mengikuti proses pengadaan secara elektronik.',
-          details: [{ label: 'Username', value: 'gelariturizki', copyable: true }],
+          details: [
+            { label: 'Status', value: 'Terdaftar & Siap Pengadaan' },
+            { label: 'Kredensial', value: 'Diberikan pada proses pengadaan resmi' },
+          ],
         },
         {
           title: 'Kepatuhan Administrasi & Pajak',
@@ -371,8 +385,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
           details: [
             {
               label: 'Status Berkas',
-              value:
-                'Tersedia dan terlampir pada dokumen penawaran resmi (terpisah demi keamanan data pribadi).',
+              value: 'Tersedia & lengkap untuk lampiran penawaran resmi.',
             },
           ],
         },
@@ -451,7 +464,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
       namePlaceholder: 'Contoh: Budi — Diskominfo Subang',
       serviceLabel: 'Jenis Layanan',
       timelineLabel: 'Perkiraan Jadwal',
-      timelinePlaceholder: 'Contoh: Februari 2027 / 2 minggu pengerjaan',
+      timelinePlaceholder: 'Contoh: 15 Feb 2027 / durasi 2 minggu kerja',
       descLabel: 'Deskripsi Kebutuhan',
       descPlaceholder:
         'Tuliskan ruang lingkup pekerjaan, output yang diharapkan, atau tautan KAK/brief...',
@@ -473,6 +486,15 @@ export const COPY: Record<Lang, LocalizedContent> = {
       briefClosing: 'Terima kasih.',
       emailSubjectPrefix: 'Permintaan Penawaran',
       emailFallbackClient: 'Calon Klien',
+    },
+    clients: {
+      label: 'Instansi & Klien yang Pernah Dilayani',
+      note: 'Tercatat dari rekam jejak penugasan & arsip portofolio',
+    },
+    whatsappFab: {
+      label: 'Diskusi via WhatsApp',
+      ariaLabel: 'Hubungi Gelar Rizki Nugraha melalui WhatsApp',
+      message: 'Halo Gelar Rizki Nugraha, saya ingin berkonsultasi mengenai kebutuhan jasa multimedia.',
     },
     footer: {
       copyright:
@@ -657,27 +679,32 @@ export const COPY: Record<Lang, LocalizedContent> = {
         {
           title: 'BNSP Competency Certification',
           subtitle: 'Intermediate Multimedia Designer',
-          desc: 'Issued by LSP Digital Teknologi Informasi Indonesia (DITEKINDO). Valid for 3 years starting December 23, 2025.',
+          desc: 'Issued by LSP Digital Teknologi Informasi Indonesia (DITEKINDO).',
           details: [
-            { label: 'Certificate No.', value: '61929 2166 0 0006864 2025', copyable: true },
-            { label: 'Registration No.', value: 'TIK. 2324 04548 2025', copyable: true },
+            { label: 'Status', value: 'Verified & Active' },
+            { label: 'Validity', value: 'Dec 23, 2025 – Dec 23, 2028' },
+            { label: 'Certificate No.', value: 'Attached privately with official quotation' },
           ],
         },
         {
           title: 'Business Registration (NIB / OSS)',
-          subtitle: 'Micro Enterprise — Issued June 23, 2025',
-          desc: 'Registered under KBLI 2025 — 74192 (Graphic Design / Visual Communication Activities) covering manual and digital design for brand identity, logos, advertising, infographics, and stationery. Low Risk, issued since Jan 2020.',
+          subtitle: 'Micro Enterprise — Low Risk',
+          desc: 'Registered under KBLI 2025 — 74192 (Graphic Design / Visual Communication Activities) covering manual and digital design for brand identity, logos, advertising, infographics, and stationery.',
           details: [
-            { label: 'NIB', value: '2306250041213', copyable: true },
+            { label: 'Status', value: 'Issued & Active (since Jan 2020)' },
             { label: 'KBLI 2025', value: '74192', copyable: true },
-            { label: 'Activity No.', value: '202612-2312-0757-1223-916', copyable: true },
+            { label: 'Issued Date', value: 'June 23, 2025' },
+            { label: 'NIB Number', value: 'Attached privately with official quotation' },
           ],
         },
         {
           title: 'INAPROC / LPSE Account',
           subtitle: 'Registered Vendor / Non-ASN Provider',
           desc: 'Listed in INAPROC Account Management (akun.inaproc.id) and ready to participate in e-procurement processes.',
-          details: [{ label: 'Username', value: 'gelariturizki', copyable: true }],
+          details: [
+            { label: 'Status', value: 'Registered & Procurement Ready' },
+            { label: 'Credentials', value: 'Provided during official procurement' },
+          ],
         },
         {
           title: 'Administrative & Tax Compliance',
@@ -686,8 +713,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
           details: [
             {
               label: 'Document Status',
-              value:
-                'Available upon request and attached privately with official quotation packages.',
+              value: 'Available and complete for official quotation packages.',
             },
           ],
         },
@@ -766,7 +792,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
       namePlaceholder: 'Example: Alex — Communications Dept.',
       serviceLabel: 'Service Type',
       timelineLabel: 'Estimated Timeline',
-      timelinePlaceholder: 'Example: February 2027 / 2-week turnaround',
+      timelinePlaceholder: 'e.g., Feb 15, 2027 / 2 working weeks',
       descLabel: 'Project Description',
       descPlaceholder:
         'Outline the scope of work, expected deliverables, or share a brief/ToR link...',
@@ -788,6 +814,15 @@ export const COPY: Record<Lang, LocalizedContent> = {
       briefClosing: 'Thank you.',
       emailSubjectPrefix: 'Quote Request',
       emailFallbackClient: 'Prospective Client',
+    },
+    clients: {
+      label: 'Institutions & Brands Served',
+      note: 'From verified assignments & portfolio archive',
+    },
+    whatsappFab: {
+      label: 'Chat on WhatsApp',
+      ariaLabel: 'Contact Gelar Rizki Nugraha via WhatsApp',
+      message: 'Hello Gelar Rizki Nugraha, I would like to discuss a multimedia project.',
     },
     footer: {
       copyright:

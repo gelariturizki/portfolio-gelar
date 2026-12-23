@@ -8,7 +8,7 @@
   --color-navy-light: #117075;
   --color-slate-brand: #155357;
   --color-gold: #289C8C;
-  --color-gold-dark: #B84D34;
+  --color-gold-dark: #9A3922;
   --color-gold-light: #4DC4B2;
   --color-gold-soft: #EEF8F6;
   --color-coral: #E46C50;
@@ -165,7 +165,7 @@
   }
 
   .print-hero-kicker {
-    color: #B84D34 !important;
+    color: #9A3922 !important;
     font-size: 9px !important;
     font-weight: 700 !important;
     letter-spacing: 0.08em !important;
@@ -235,7 +235,7 @@
     display: inline-flex !important;
     align-items: center !important;
     gap: 0.35rem !important;
-    color: #B84D34 !important;
+    color: #9A3922 !important;
     font-size: 8.5px !important;
     font-weight: 700 !important;
     letter-spacing: 0.11em !important;
@@ -256,6 +256,28 @@
     font-size: 17px !important;
     line-height: 1.2 !important;
     margin-top: 0.2rem !important;
+  }
+
+  /* Verified Clients Strip */
+  .print-clients-band {
+    background: #FFFFFF !important;
+    border-top: none !important;
+    border-bottom: 1px solid #DCE9E7 !important;
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  .print-clients-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 0.35rem 0.6rem !important;
+    margin-top: 0.45rem !important;
+  }
+
+  .print-clients-grid li {
+    font-size: 8px !important;
+    line-height: 1.25 !important;
+    padding-left: 0.4rem !important;
   }
 
   /* About & Qualification Summary */

@@ -19,6 +19,10 @@ export interface PortfolioItem {
   desc: string;
   source?: PortfolioSource;
   externalUrl?: string;
+  posterUrl?: string;
+  duration?: string;
+  isVideo?: boolean;
+  isLive?: boolean;
 }
 
 export interface ServiceItem {
@@ -66,6 +70,19 @@ export const HERO_STATS = [
   { value: 'BNSP Madya', label: 'Desainer Multimedia' },
   { value: 'NIB & INAPROC', label: 'Siap Pengadaan' },
   { value: '38 Karya', label: 'Portofolio Terkurasi' },
+];
+
+export const TRUSTED_CLIENTS: string[] = [
+  'Pemkab Subang',
+  'Diskominfo Kab. Subang',
+  'Pengadilan Negeri Subang',
+  'KORPRI Kab. Subang',
+  'DPRD Kab. Subang',
+  'PT. TKG Taekwang Indonesia',
+  'Yeuh Industries',
+  'KZ Excelina FC',
+  'Universal Payment',
+  'United Indonesia Subang',
 ];
 
 export const QUALIFICATIONS = [
@@ -224,6 +241,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Pengadilan Negeri Subang',
     desc: 'Produksi video profil resmi lembaga peradilan untuk kebutuhan publikasi dan informasi layanan.',
+    isVideo: true,
+    duration: '16:58',
+    posterUrl: './assets/posters/pn_subang.jpg',
   },
   {
     id: '1mpvUo81w4NGtkULxw7vE1m_QDVYUKbt_',
@@ -233,6 +253,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Layanan Publik Subang',
     desc: 'Panduan visual penggunaan layanan panggilan darurat 112 agar mudah dipahami masyarakat.',
+    isVideo: true,
+    duration: '6:02',
   },
   {
     id: '1WtDkLE_xbfZtBaR10cVZDVDLrP450ZTT',
@@ -242,6 +264,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Showcase Teknis',
     desc: 'Panduan visual konfigurasi koneksi Wi-Fi pada perangkat komunikasi Hyterra PNC380.',
+    isVideo: true,
+    duration: '0:46',
   },
   {
     id: '1ksoRqSWzd-umIaSYPh_VYQGbpOQy7qcj',
@@ -251,6 +275,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Showcase Teknis',
     desc: 'Video pengenalan fitur dan demonstrasi penggunaan perangkat komunikasi Hyterra PNC380.',
+    isVideo: true,
+    duration: '2:51',
   },
   {
     id: '1AxAZqEKLWBrXg_KFT3nuUJTgbE6JBawB',
@@ -260,6 +286,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2023',
     client: 'Diskominfo Kab. Subang',
     desc: 'Video animasi sosialisasi tim tanggap insiden siber pemerintah daerah dan alur pelaporannya.',
+    isVideo: true,
+    duration: '5:24',
+    posterUrl: './assets/posters/csirt_subang.jpg',
   },
 
   // Event, Komersial & Drone (13)
@@ -271,6 +300,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Event Daerah',
     desc: 'Produksi video highlight dan dokumentasi rangkaian perayaan acara berskala besar.',
+    isVideo: true,
+    duration: '16:24',
   },
   {
     id: '1lI2AqCRDqd55MSSQrkblwuBbTIi_cFZw',
@@ -280,6 +311,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Event Publik Subang',
     desc: 'Dokumentasi dinamis suasana acara massa dan hiburan publik di Kabupaten Subang.',
+    isVideo: true,
+    duration: '0:56',
   },
   {
     id: '1wkP0vjWwU7NpcMjQJPC459LFLyMzhKdg',
@@ -289,6 +322,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Komunitas / Event',
     desc: 'Video highlight keseruan dan atmosfer acara komunitas SOW Kecil Tapi Party.',
+    isVideo: true,
+    duration: '1:49',
   },
   {
     id: '1GNF98ZLmbscaUXBzMSyv-qTp_D4ABfRj',
@@ -298,6 +333,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Komunitas / Event',
     desc: 'Dokumentasi visual dan recap rangkaian kegiatan SOW United Day 9.',
+    isVideo: true,
+    duration: '2:43',
+    posterUrl: './assets/posters/sow_day9.jpg',
   },
   {
     id: '1OTyJ2v_0OJTUZXFjrVeu1OdFoLAW2uFM',
@@ -307,6 +345,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2026',
     client: 'Komunitas SIC',
     desc: 'Video perayaan dan dokumentasi momen peringatan hari jadi SIC ke-22.',
+    isVideo: true,
+    duration: '1:16',
   },
   {
     id: '1Q3HkFoId5FeVBfb_GaCnEK3fGEyN1uC_',
@@ -316,6 +356,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Dokumentasi Wilayah',
     desc: 'Pengambilan gambar udara kawasan Kalijati, Kabupaten Subang dengan komposisi lanskap.',
+    isVideo: true,
+    duration: '0:20',
+    posterUrl: './assets/posters/drone_kalijati.jpg',
   },
   {
     id: '1CQZ_wUScfH3qVixEhi5Wre8tLix9ge9Q',
@@ -325,6 +368,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Pokja 06',
     desc: 'Dokumentasi lengkap rangkaian acara peringatan HUT Kemerdekaan RI oleh Pokja 06.',
+    isVideo: true,
+    duration: '4:12',
+    posterUrl: './assets/posters/17_agustus_pokja.jpg',
   },
   {
     id: '11isUwvO-FKt80wFgSEvpOVvtdN-zaRqy',
@@ -334,6 +380,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Klien Personal',
     desc: 'Produksi dan penyuntingan video prewedding sinematik dengan nuansa hangat dan personal.',
+    isVideo: true,
+    duration: '2:11',
+    posterUrl: './assets/posters/prewedding_susi_royan.jpg',
   },
   {
     id: '1DfrCAeuIwFryVp30QvpklmGVxfHKvfbg',
@@ -343,6 +392,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Event Otomotif',
     desc: 'Video recap aksi dan atmosfer kompetisi balap di Sirkuit Gery Mang Subang.',
+    isVideo: true,
+    duration: '1:11',
+    posterUrl: './assets/posters/oniku_cup_race.jpg',
   },
   {
     id: '1De9zPxOAOVXTC54mdx5C_lPDE3qxYc3d',
@@ -352,6 +404,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2025',
     client: 'Kihiyang United',
     desc: 'Dokumentasi kegiatan dan highlight kebersamaan acara Kihiyang United.',
+    isVideo: true,
+    duration: '1:14',
+    posterUrl: './assets/posters/kihiyang_united.jpg',
   },
   {
     id: '1geezsVkdOpgyJExsYKv2MJj5VwENJQOI',
@@ -361,6 +416,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2023',
     client: 'Korporat',
     desc: 'Dokumentasi kebersamaan dan rangkuman momen kegiatan gathering perusahaan.',
+    isVideo: true,
+    duration: '4:36',
   },
   {
     id: '1Rpo3vplAESp19i1m0Yhp3nx3QEpmbl29',
@@ -370,6 +427,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2023',
     client: 'Yeuh Industries',
     desc: 'Video komersial singkat untuk memperkenalkan layanan produksi apparel kustom.',
+    isVideo: true,
+    duration: '0:29',
   },
   {
     id: '1s6AqDXBQcWQ_467dhKfvPbJ_HAfqBqvL',
@@ -379,6 +438,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     year: '2021',
     client: 'Yeuh Industries',
     desc: 'Video promosi peluncuran produk baru untuk memperkuat tampilan katalog brand.',
+    isVideo: true,
+    duration: '0:14',
+    posterUrl: './assets/posters/yeuh_new_product.jpg',
   },
 
   // UI/UX & Profil (2)
@@ -412,6 +474,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Operasional siaran langsung YouTube acara penganugerahan Subang CSR Award 2026 bersama kanal resmi Pemkab Subang.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/rUrausd4tlM?si=Cbh57f9b7x79Ffn0',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'Wxpp3I4Zsnk',
@@ -423,6 +487,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Siaran langsung kegiatan edukasi pencegahan HIV/AIDS bagi Guru BK dalam rangka memperingati Hari AIDS Sedunia.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/Wxpp3I4Zsnk?si=22re1Ge789t2wuPS',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'iGQI40f2oSs',
@@ -434,6 +500,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Liputan dan siaran langsung peringatan HUT ke-55 Korps Pegawai Republik Indonesia tingkat Kabupaten Subang.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/iGQI40f2oSs?si=Ikcm9dOozAgC45d3',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'dqnAp5uTcgc',
@@ -445,6 +513,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Siaran langsung rangkaian kegiatan pameran dan inovasi daerah Subang Innovation Festival 2026.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/dqnAp5uTcgc?si=4pYShAu06ZteIPS6',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'AParOkbLVW8',
@@ -456,6 +526,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Operasional live streaming resmi Upacara Bendera peringatan HUT ke-81 Republik Indonesia di Kabupaten Subang.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/AParOkbLVW8?si=c6kHwsMMlelhvNEE',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: '9R2JM2IZYp4',
@@ -467,6 +539,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Siaran langsung prosesi resmi pengukuhan Pasukan Pengibar Bendera Pusaka Kabupaten Subang tahun 2026.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/9R2JM2IZYp4?si=DdoN4CEFNFcfIZmq',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'IHb52RZ5w1I',
@@ -478,6 +552,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Dukungan teknis dan siaran langsung sidang Rapat Paripurna Istimewa DPRD Kabupaten Subang.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/IHb52RZ5w1I?si=xYsJTU-XAtZRElWe',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'cLqV4BJLnPU',
@@ -489,6 +565,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Siaran langsung acara penghargaan Anugerah Pegawai ASN Berprestasi Kabupaten Subang.',
     source: 'youtube',
     externalUrl: 'https://www.youtube.com/live/cLqV4BJLnPU?si=Ul9kOEaWfU37zEis',
+    isVideo: true,
+    isLive: true,
   },
   {
     id: 'GiGbBUp7qlI',
@@ -500,6 +578,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Penyuntingan video podcast Ekspos Inspirasi "Di Balik Meja Sekda" untuk publikasi kanal resmi YouTube Pemkab Subang.',
     source: 'youtube',
     externalUrl: 'https://youtu.be/GiGbBUp7qlI?si=Qkqc3Mgj3E5eVuNW',
+    isVideo: true,
   },
   {
     id: '7JNgdxKR9RY',
@@ -511,6 +590,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     desc: 'Penyuntingan episode kedua podcast Ekspos Inspirasi "Di Balik Meja Sekda, Ada Rumah yang Tenang" di YouTube Pemkab Subang.',
     source: 'youtube',
     externalUrl: 'https://youtu.be/7JNgdxKR9RY?si=dSfxlP79TtepmJ__',
+    isVideo: true,
   },
 ];
 
@@ -541,20 +621,22 @@ export const LEGAL_ITEMS: LegalItem[] = [
   {
     title: 'Sertifikasi Kompetensi BNSP',
     subtitle: 'Desainer Multimedia Madya (Intermediate Multimedia Designer)',
-    desc: 'Diterbitkan oleh LSP Digital Teknologi Informasi Indonesia (DITEKINDO). Berlaku 3 tahun sejak 23 Desember 2025.',
+    desc: 'Diterbitkan oleh LSP Digital Teknologi Informasi Indonesia (DITEKINDO).',
     details: [
-      { label: 'No. Sertifikat', value: '61929 2166 0 0006864 2025', copyable: true },
-      { label: 'No. Registrasi', value: 'TIK. 2324 04548 2025', copyable: true },
+      { label: 'Status', value: 'Terverifikasi & Aktif' },
+      { label: 'Masa Berlaku', value: '23 Des 2025 – 23 Des 2028' },
+      { label: 'No. Sertifikat', value: 'Terlampir pada dokumen penawaran resmi' },
     ],
   },
   {
     title: 'NIB Perorangan (OSS)',
-    subtitle: 'Skala Usaha Mikro — Terbit 23 Juni 2025',
-    desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain grafis dan komunikasi visual manual maupun digital (brand, logo, iklan, infografik, stasioneri). Risiko Rendah, status Terbit sejak Jan 2020.',
+    subtitle: 'Skala Usaha Mikro — Risiko Rendah',
+    desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain manual maupun digital (brand, logo, iklan, infografik, stasioneri).',
     details: [
-      { label: 'NIB', value: '2306250041213', copyable: true },
+      { label: 'Status', value: 'Terbit & Aktif (sejak Jan 2020)' },
       { label: 'KBLI 2025', value: '74192', copyable: true },
-      { label: 'No. Kegiatan', value: '202612-2312-0757-1223-916', copyable: true },
+      { label: 'Tanggal Terbit', value: '23 Juni 2025' },
+      { label: 'Nomor NIB', value: 'Terlampir pada dokumen penawaran resmi' },
     ],
   },
   {
@@ -562,7 +644,8 @@ export const LEGAL_ITEMS: LegalItem[] = [
     subtitle: 'Pelaku Usaha / Penyedia Non-ASN',
     desc: 'Terdaftar pada Manajemen Akun INAPROC (akun.inaproc.id) dan siap mengikuti proses pengadaan secara elektronik.',
     details: [
-      { label: 'Username', value: 'gelariturizki', copyable: true },
+      { label: 'Status', value: 'Terdaftar & Siap Pengadaan' },
+      { label: 'Kredensial', value: 'Diberikan pada proses pengadaan resmi' },
     ],
   },
   {
@@ -572,7 +655,7 @@ export const LEGAL_ITEMS: LegalItem[] = [
     details: [
       {
         label: 'Status Berkas',
-        value: 'Tersedia dan terlampir pada dokumen penawaran resmi (terpisah demi keamanan data pribadi).',
+        value: 'Tersedia & lengkap untuk lampiran penawaran resmi.',
       },
     ],
   },
@@ -637,6 +720,7 @@ export function getDriveViewUrl(id: string): string {
 }
 
 export function getPortfolioThumbUrl(item: PortfolioItem): string {
+  if (item.posterUrl) return item.posterUrl;
   if (item.source === 'youtube') {
     return `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/maxresdefault.jpg`;
   }
@@ -644,6 +728,11 @@ export function getPortfolioThumbUrl(item: PortfolioItem): string {
 }
 
 export function getPortfolioThumbFallbackUrl(item: PortfolioItem): string | null {
+  if (item.posterUrl) {
+    return item.source === 'youtube'
+      ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`
+      : getDriveThumbUrl(item.id);
+  }
   if (item.source === 'youtube') {
     return `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`;
   }

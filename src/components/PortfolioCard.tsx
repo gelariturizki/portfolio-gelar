@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, LayoutGrid, PenTool, PlayCircle, Radio, Video } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, PenTool, Play, PlayCircle, Radio, Video } from 'lucide-react';
 import {
   getPortfolioThumbFallbackUrl,
   getPortfolioThumbUrl,
@@ -92,9 +92,34 @@ export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
                 setThumbStage('failed');
               }
             }}
-            className="relative z-10 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="relative z-10 h-full w-full object-cover object-[center_22%] transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         )}
+
+        {(item.isVideo || item.source === 'youtube') && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-gradient-to-t from-black/40 via-transparent to-transparent transition-colors duration-200 group-hover:from-black/50"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-navy-deep/75 text-white shadow-lg backdrop-blur-[2px] transition-transform duration-200 group-hover:scale-110 group-hover:bg-coral">
+              <Play className="ml-0.5 h-4 w-4 fill-current" />
+            </span>
+          </div>
+        )}
+
+        {item.duration ? (
+          <span
+            aria-label={`Durasi ${item.duration}`}
+            className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 rounded bg-navy-deep/85 px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-white tabular-nums backdrop-blur-[2px]"
+          >
+            {item.duration}
+          </span>
+        ) : item.isLive ? (
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1 rounded bg-[#B83E26] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
+            LIVE
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">

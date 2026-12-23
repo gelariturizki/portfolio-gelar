@@ -116,11 +116,11 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
           </a>
         </div>
 
-        <div className="no-print mt-10 flex flex-col gap-4 border-y border-slate-200 py-4 dark:border-white/10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="no-print mt-10 flex flex-col gap-3 border-y border-slate-200 py-3 dark:border-white/10 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
           <div
             role="tablist"
             aria-label={t.filterAriaLabel}
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex min-w-0 items-center gap-0.5 overflow-x-auto pb-1 xl:pb-0"
           >
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat;
@@ -135,7 +135,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
                     setVisibleCount(INITIAL_VISIBLE_COUNT);
                     setModalIndex(null);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-navy text-white dark:bg-gold dark:text-navy-deep'
                       : 'text-slate-600 hover:bg-white hover:text-navy dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white'
@@ -146,7 +146,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
                     className={`font-mono tabular-nums text-[11px] ${
                       isActive
                         ? 'text-gold-light dark:text-navy-deep/80'
-                        : 'text-slate-400 dark:text-slate-400'
+                        : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     {categoryCounts[cat]}
@@ -156,7 +156,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
             })}
           </div>
 
-          <div className="relative w-full lg:w-72 lg:shrink-0">
+          <div className="relative w-full xl:w-64 xl:shrink-0">
             <Search
               aria-hidden="true"
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -171,7 +171,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
               }}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchAriaLabel}
-              className="w-full rounded-md border border-slate-300 bg-white py-2 pl-9 pr-9 text-sm text-navy placeholder:text-slate-400 focus:border-navy focus:outline-none dark:border-white/15 dark:bg-dark-card dark:text-white dark:placeholder:text-slate-400 dark:focus:border-gold"
+              className="w-full rounded-md border border-slate-300 bg-white py-2 pl-9 pr-9 text-xs text-navy placeholder:text-slate-400 focus:border-navy focus:outline-none dark:border-white/15 dark:bg-dark-card dark:text-white dark:placeholder:text-slate-400 dark:focus:border-gold"
             />
             {searchQuery && (
               <button
@@ -180,7 +180,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
                 aria-label={t.clearSearchLabel}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-navy dark:hover:text-white transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>

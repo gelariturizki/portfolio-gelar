@@ -6,10 +6,12 @@ import { ContactSection } from './components/ContactSection';
 import { CopyButton } from './components/CopyButton';
 import { HeroCursor } from './components/HeroCursor';
 import { HeroMultimedia3D } from './components/HeroMultimedia3D';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import {
   CONTACT_EMAIL,
   DRIVE_FOLDER_URL,
   SOFTWARE_LIST,
+  TRUSTED_CLIENTS,
   WHATSAPP_DISPLAY,
 } from './data/portfolio';
 import { COPY, type Lang } from './data/i18n';
@@ -210,6 +212,31 @@ export default function App() {
             </dl>
           </div>
           <div className="print-accent-stripe hidden" aria-hidden="true" />
+        </section>
+
+        {/* Instansi & Klien yang Pernah Dilayani (Bukti Sosial Terverifikasi) */}
+        <section
+          aria-label={t.clients.label}
+          className="print-clients-band border-b border-slate-200 bg-white py-8 dark:border-white/10 dark:bg-dark-surface/60"
+        >
+          <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
+                {t.clients.label}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{t.clients.note}</p>
+            </div>
+            <ul className="print-clients-grid mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-5">
+              {TRUSTED_CLIENTS.map((client) => (
+                <li
+                  key={client}
+                  className="border-l-2 border-gold/60 pl-3 text-xs font-semibold text-navy/90 dark:border-gold-light/60 dark:text-slate-200"
+                >
+                  {client}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* Tentang & Kompetensi Profesional */}
@@ -536,6 +563,8 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      <FloatingWhatsApp lang={lang} />
     </div>
   );
 }
