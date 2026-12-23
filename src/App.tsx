@@ -110,23 +110,23 @@ export default function App() {
           <HeroCursor sectionRef={heroSectionRef} />
 
           <div className="print-hero-inner relative z-10 mx-auto max-w-[1200px] px-6 py-14 lg:px-8 lg:py-20">
-            <div className="print-brand-bar hidden items-center justify-between gap-4 border-b border-white/20 pb-5 mb-6">
-              <div className="flex items-center gap-3.5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
+            <div className="print-brand-bar hidden items-center justify-between gap-4 border-b border-navy/15 pb-3.5 mb-5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/90 bg-white p-1.5">
                   <img
-                    src="./assets/aistudio/Logo_GR_46eba85a.png"
+                    src="./assets/aistudio/Favicon_Light_Mode_3696fc01.png"
                     alt="Logo Gelar Rizki Nugraha"
                     className="h-full w-full object-contain"
                   />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7BE0CE]">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-navy">
                     Profil &amp; Portofolio
                   </p>
-                  <p className="font-mono text-xs text-white/85">gelart.site</p>
+                  <p className="font-mono text-[10px] text-slate-500">gelart.site</p>
                 </div>
               </div>
-              <div className="text-right font-mono text-[11px] leading-relaxed text-white/90">
+              <div className="text-right font-mono text-[10px] leading-relaxed text-slate-600">
                 <p>{WHATSAPP_DISPLAY}</p>
                 <p>{CONTACT_EMAIL}</p>
               </div>

@@ -83,7 +83,7 @@
 
 @page {
   size: A4 portrait;
-  margin: 10mm 11mm 11mm 11mm;
+  margin: 12mm 13mm 12mm 13mm;
 }
 
 @media print {
@@ -111,42 +111,53 @@
 
   .print-accent-stripe {
     display: block !important;
-    height: 5px;
+    height: 3px;
     width: 100%;
-    background: linear-gradient(90deg, #E46C50 0%, #EE8B73 35%, #289C8C 70%, #4DC4B2 100%) !important;
+    background: linear-gradient(90deg, #0C5C60 0%, #289C8C 62%, #E46C50 100%) !important;
   }
 
+  /* Consistent section spacing & zero double horizontal margin */
   section {
-    padding-top: 1.25rem !important;
-    padding-bottom: 1.25rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
     border-top-color: #DCE9E7 !important;
-  }
-
-  section > div {
-    max-width: 100% !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-  }
-
-  /* Cover Hero Banner */
-  .print-hero {
-    border-radius: 14px !important;
-    border: none !important;
-    background-color: #072A2D !important;
-    background-image:
-      radial-gradient(65% 85% at 92% 18%, rgba(77, 196, 178, 0.34) 0%, rgba(77, 196, 178, 0) 68%),
-      radial-gradient(50% 70% at 8% 92%, rgba(228, 108, 80, 0.28) 0%, rgba(228, 108, 80, 0) 68%),
-      linear-gradient(135deg, #072A2D 0%, #0C5C60 58%, #1C7D74 100%) !important;
-    color: #FFFFFF !important;
-    margin-bottom: 0.65rem !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
+  section > div {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Prevent orphaned headings across all pages */
+  h2,
+  h3,
+  .print-kicker {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Hero Header: matches website .hero-backdrop calmly */
+  .print-hero {
+    border-radius: 12px !important;
+    border: 1px solid #D1E2E0 !important;
+    background-color: #F3F7F7 !important;
+    background-image:
+      radial-gradient(62% 72% at 82% 38%, rgba(40, 156, 140, 0.14) 0%, rgba(40, 156, 140, 0) 72%),
+      radial-gradient(48% 58% at 10% 82%, rgba(228, 108, 80, 0.09) 0%, rgba(228, 108, 80, 0) 70%),
+      radial-gradient(circle at center, rgba(12, 92, 96, 0.10) 1px, transparent 1.25px) !important;
+    background-size: 100% 100%, 100% 100%, 22px 22px !important;
+    color: #0C5C60 !important;
+    margin-bottom: 0.55rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
   .print-hero-inner {
-    padding: 1.35rem 1.5rem 1.35rem 1.5rem !important;
+    padding: 1.1rem 1.25rem 1.1rem 1.25rem !important;
   }
 
   .print-hero-copy {
@@ -154,47 +165,48 @@
   }
 
   .print-hero-kicker {
-    color: #F4A592 !important;
-    font-size: 9.5px !important;
-    letter-spacing: 0.1em !important;
+    color: #B84D34 !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
   }
 
   .print-hero-title {
-    color: #FFFFFF !important;
-    font-size: 30px !important;
+    color: #0C5C60 !important;
+    font-size: 27px !important;
     line-height: 1.08 !important;
-    margin-top: 0.45rem !important;
+    margin-top: 0.35rem !important;
   }
 
   .print-hero-subtitle {
-    color: #9EE9DC !important;
-    font-size: 13px !important;
+    color: #334155 !important;
+    font-size: 12px !important;
     font-weight: 600 !important;
-    margin-top: 0.3rem !important;
+    margin-top: 0.25rem !important;
   }
 
   .print-hero-lead {
-    color: rgba(238, 248, 246, 0.92) !important;
-    font-size: 10.5px !important;
-    line-height: 1.55 !important;
-    margin-top: 0.65rem !important;
+    color: #475569 !important;
+    font-size: 9.8px !important;
+    line-height: 1.5 !important;
+    margin-top: 0.5rem !important;
     max-width: 100% !important;
   }
 
   .print-stats-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
-    margin-top: 1.1rem !important;
+    gap: 0.55rem !important;
+    margin-top: 0.9rem !important;
   }
 
   .print-stat-card {
-    background: #FFFFFF !important;
-    border: none !important;
-    border-top: 3.5px solid #289C8C !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #D3E3E1 !important;
+    border-top: 3px solid #289C8C !important;
     border-radius: 8px !important;
-    padding: 0.6rem 0.7rem !important;
+    padding: 0.55rem 0.65rem !important;
   }
 
   .print-stat-card:nth-child(1),
@@ -208,55 +220,56 @@
 
   .print-stat-value {
     color: #0C5C60 !important;
-    font-size: 13.5px !important;
+    font-size: 12.5px !important;
     line-height: 1.15 !important;
   }
 
   .print-stat-label {
-    color: #486366 !important;
-    font-size: 8.5px !important;
-    margin-top: 0.2rem !important;
+    color: #526B6D !important;
+    font-size: 8px !important;
+    margin-top: 0.15rem !important;
   }
 
   /* Section Kickers & Headings */
   .print-kicker {
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
+    gap: 0.35rem !important;
     color: #B84D34 !important;
-    font-size: 9px !important;
+    font-size: 8.5px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
+    letter-spacing: 0.11em !important;
     text-transform: uppercase !important;
   }
 
   .print-kicker::before {
     content: '';
     display: inline-block;
-    width: 14px;
-    height: 2.5px;
+    width: 12px;
+    height: 2px;
     border-radius: 999px;
     background: #E46C50 !important;
   }
 
   .print-section-title {
     color: #0C5C60 !important;
-    font-size: 19px !important;
+    font-size: 17px !important;
     line-height: 1.2 !important;
-    margin-top: 0.25rem !important;
+    margin-top: 0.2rem !important;
   }
 
   /* About & Qualification Summary */
   #tentang {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
     background: #FFFFFF !important;
+    border-top: none !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.9rem !important;
   }
 
   .print-about-grid {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
-    gap: 1.1rem !important;
+    gap: 1rem !important;
     align-items: start !important;
   }
 
@@ -269,12 +282,35 @@
     padding-top: 0 !important;
   }
 
+  .print-about-grid p {
+    font-size: 9.4px !important;
+    line-height: 1.5 !important;
+  }
+
   .print-summary-card {
-    background: linear-gradient(180deg, #EEF8F6 0%, #F7FBFA 100%) !important;
+    background: #EEF8F6 !important;
     border: 1px solid #C9E3DF !important;
-    border-top: 4px solid #289C8C !important;
+    border-top: 3px solid #289C8C !important;
     border-radius: 10px !important;
-    padding: 0.9rem 1rem !important;
+    padding: 0.8rem 0.9rem !important;
+  }
+
+  .print-summary-card h3 {
+    font-size: 11.5px !important;
+  }
+
+  .print-summary-card dl {
+    margin-top: 0.4rem !important;
+  }
+
+  .print-summary-card dl > div {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+
+  .print-summary-card dd {
+    font-size: 8.8px !important;
+    margin-top: 0.12rem !important;
   }
 
   /* Services */
@@ -282,16 +318,16 @@
     background: #F4F9F8 !important;
     border-radius: 10px !important;
     border: 1px solid #DCEBE8 !important;
-    margin: 0.35rem 0 !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+    padding: 0.95rem 1.05rem !important;
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.55rem !important;
   }
 
   .print-services-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.7rem !important;
-    margin-top: 0.85rem !important;
+    gap: 0.55rem !important;
+    margin-top: 0.7rem !important;
   }
 
   .print-service-card {
@@ -299,7 +335,7 @@
     border: 1px solid #D8E8E5 !important;
     border-top: 3px solid #289C8C !important;
     border-radius: 8px !important;
-    padding: 0.7rem 0.75rem !important;
+    padding: 0.6rem 0.68rem !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -313,34 +349,39 @@
   }
 
   .print-service-card h3 {
-    font-size: 11px !important;
-    margin-top: 0.25rem !important;
+    font-size: 10px !important;
+    margin-top: 0.2rem !important;
     color: #0C5C60 !important;
   }
 
   .print-service-card p {
-    font-size: 9px !important;
-    line-height: 1.42 !important;
-    margin-top: 0.25rem !important;
+    font-size: 8.4px !important;
+    line-height: 1.38 !important;
+    margin-top: 0.2rem !important;
   }
 
-  /* Portfolio */
+  /* Portfolio — stays strictly together with its title */
   #portofolio {
     background: #FFFFFF !important;
-    padding-top: 1.15rem !important;
-    padding-bottom: 1.15rem !important;
+    border-top: none !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.95rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-portfolio-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.7rem !important;
-    margin-top: 0.75rem !important;
+    gap: 0.6rem !important;
+    margin-top: 0.7rem !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
   }
 
   .print-portfolio-card {
     border: 1px solid #CBE0DD !important;
-    border-bottom: 3px solid #289C8C !important;
+    border-bottom: 2.5px solid #289C8C !important;
     border-radius: 8px !important;
     background: #FFFFFF !important;
     break-inside: avoid !important;
@@ -355,41 +396,46 @@
     border-bottom-color: #0C5C60 !important;
   }
 
+  .print-portfolio-card > div:first-child {
+    aspect-ratio: 16 / 9 !important;
+  }
+
   .print-portfolio-card > div:last-child {
-    padding: 0.55rem 0.65rem !important;
+    padding: 0.5rem 0.6rem !important;
   }
 
   .print-portfolio-card h3 {
-    font-size: 10px !important;
+    font-size: 9.5px !important;
+    line-height: 1.28 !important;
     color: #0C5C60 !important;
   }
 
   .print-portfolio-card p {
-    font-size: 8.5px !important;
-    line-height: 1.38 !important;
-    margin-top: 0.2rem !important;
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    margin-top: 0.18rem !important;
   }
 
   /* Workflow */
   #alur-kerja {
     background: #FFFFFF !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+    padding-top: 0.8rem !important;
+    padding-bottom: 0.9rem !important;
   }
 
   .print-workflow-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 0.65rem !important;
-    margin-top: 0.85rem !important;
+    gap: 0.55rem !important;
+    margin-top: 0.7rem !important;
   }
 
   .print-workflow-step {
     background: #EEF8F6 !important;
     border: 1px solid #CDE4E0 !important;
-    border-top: 4px solid #0C5C60 !important;
+    border-top: 3px solid #0C5C60 !important;
     border-radius: 8px !important;
-    padding: 0.65rem 0.7rem !important;
+    padding: 0.6rem 0.65rem !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -409,41 +455,47 @@
   }
 
   .print-workflow-step span {
-    font-size: 16px !important;
+    font-size: 14px !important;
   }
 
   .print-workflow-step h3 {
-    font-size: 10.5px !important;
-    margin-top: 0.2rem !important;
+    font-size: 9.8px !important;
+    margin-top: 0.18rem !important;
     color: #0C5C60 !important;
   }
 
   .print-workflow-step p {
-    font-size: 8.5px !important;
-    line-height: 1.4 !important;
+    font-size: 8.2px !important;
+    line-height: 1.36 !important;
   }
 
-  /* Legality & Education */
+  /* Legality & Education — stays strictly together with its title */
   #legalitas {
     background: #F4F9F8 !important;
     border-radius: 10px !important;
     border: 1px solid #DCEBE8 !important;
-    margin: 0.35rem 0 !important;
+    padding: 0.95rem 1.05rem !important;
+    margin-top: 0.35rem !important;
+    margin-bottom: 0.5rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-legal-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.7rem !important;
-    margin-top: 0.85rem !important;
+    gap: 0.6rem !important;
+    margin-top: 0.7rem !important;
+    break-before: avoid !important;
+    page-break-before: avoid !important;
   }
 
   .print-legal-card {
     background: #FFFFFF !important;
     border: 1px solid #D1E4E1 !important;
-    border-top: 4px solid #0C5C60 !important;
+    border-top: 3.5px solid #0C5C60 !important;
     border-radius: 8px !important;
-    padding: 0.75rem 0.85rem !important;
+    padding: 0.65rem 0.75rem !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -461,114 +513,147 @@
   }
 
   .print-legal-card h3 {
-    font-size: 11.5px !important;
+    font-size: 10.5px !important;
     color: #0C5C60 !important;
+  }
+
+  .print-legal-card p {
+    font-size: 8.5px !important;
+    line-height: 1.4 !important;
+    margin-top: 0.25rem !important;
   }
 
   .print-legal-card dl {
     background: #F4F9F8 !important;
     border: 1px solid #E1EFEA !important;
     border-radius: 6px !important;
-    padding: 0.15rem 0.55rem !important;
-    margin-top: 0.55rem !important;
+    padding: 0.1rem 0.5rem !important;
+    margin-top: 0.45rem !important;
+  }
+
+  .print-legal-card dl > div {
+    padding-top: 0.28rem !important;
+    padding-bottom: 0.28rem !important;
+  }
+
+  #legalitas .mt-14 {
+    margin-top: 0.85rem !important;
+  }
+
+  #legalitas .mt-14 h3 {
+    font-size: 12px !important;
   }
 
   .print-edu-list {
     background: #FFFFFF !important;
     border: 1px solid #D1E4E1 !important;
-    border-left: 4px solid #289C8C !important;
+    border-left: 3.5px solid #289C8C !important;
     border-radius: 8px !important;
-    padding: 0.15rem 0.85rem !important;
-    margin-top: 0.55rem !important;
+    padding: 0.1rem 0.75rem !important;
+    margin-top: 0.4rem !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .print-edu-row {
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.45rem !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    font-size: 9px !important;
   }
 
-  /* Experience Timeline */
+  /* Experience Timeline — stays together cleanly */
   #pengalaman {
     background: #FFFFFF !important;
+    border-top: none !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.8rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-exp-list {
     border-top: none !important;
     border-bottom: none !important;
     border-left: 3px solid #289C8C !important;
-    padding-left: 0.9rem !important;
-    margin-top: 0.85rem !important;
+    padding-left: 0.85rem !important;
+    margin-top: 0.65rem !important;
   }
 
   .print-exp-item {
-    padding-top: 0.55rem !important;
-    padding-bottom: 0.55rem !important;
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
     border-color: #E0ECEA !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .print-exp-item h3 {
-    font-size: 11.5px !important;
+    font-size: 10.5px !important;
     color: #0C5C60 !important;
+  }
+
+  .print-exp-item p {
+    font-size: 8.5px !important;
+    line-height: 1.4 !important;
+    margin-top: 0.15rem !important;
+  }
+
+  #pengalaman > div > p {
+    font-size: 8.5px !important;
+    margin-top: 0.4rem !important;
   }
 
   /* Closing Contact Banner */
   .print-contact-section {
     background: #FFFFFF !important;
     border-top: none !important;
-    padding-top: 0.9rem !important;
-    padding-bottom: 0.9rem !important;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
   .print-contact-grid {
     display: block !important;
-    margin-top: 0.7rem !important;
+    margin-top: 0.55rem !important;
   }
 
   .print-contact-panel {
-    background:
-      radial-gradient(60% 90% at 95% 15%, rgba(77, 196, 178, 0.28) 0%, rgba(77, 196, 178, 0) 68%),
-      radial-gradient(45% 80% at 5% 95%, rgba(228, 108, 80, 0.22) 0%, rgba(228, 108, 80, 0) 70%),
-      linear-gradient(135deg, #072A2D 0%, #0C5C60 65%, #19746D 100%) !important;
-    border-radius: 12px !important;
-    border-bottom: 4px solid #E46C50 !important;
-    padding: 1rem 1.25rem !important;
+    background: #0C5C60 !important;
+    border-radius: 10px !important;
+    border-bottom: 3.5px solid #E46C50 !important;
+    padding: 0.85rem 1.05rem !important;
     color: #FFFFFF !important;
   }
 
   .print-contact-panel h3 {
     color: #FFFFFF !important;
-    font-size: 13px !important;
+    font-size: 11.5px !important;
   }
 
   .print-contact-panel > p {
     color: rgba(238, 248, 246, 0.88) !important;
-    font-size: 9.5px !important;
+    font-size: 8.8px !important;
   }
 
   .print-contact-panel dl {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.45rem 1.25rem !important;
+    gap: 0.35rem 1.2rem !important;
     border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
     border-bottom: none !important;
-    margin-top: 0.75rem !important;
-    padding-top: 0.55rem !important;
+    margin-top: 0.55rem !important;
+    padding-top: 0.45rem !important;
   }
 
   .print-contact-panel dl > div {
     border: none !important;
-    padding: 0.2rem 0 !important;
+    padding: 0.15rem 0 !important;
   }
 
   .print-contact-panel dt {
     color: #9EE9DC !important;
-    font-size: 8.5px !important;
+    font-size: 8px !important;
     text-transform: uppercase !important;
     letter-spacing: 0.08em !important;
   }
@@ -576,17 +661,19 @@
   .print-contact-panel dd,
   .print-contact-panel dd a {
     color: #FFFFFF !important;
-    font-size: 10px !important;
+    font-size: 9.2px !important;
   }
 
   .print-footer {
-    border-top: 2px solid #289C8C !important;
-    margin-top: 0.5rem !important;
-    padding-top: 0.5rem !important;
+    border-top: 1.5px solid #289C8C !important;
+    margin-top: 0.4rem !important;
+    padding-top: 0.35rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .print-footer > div {
-    padding: 0.4rem 0.75rem !important;
+    padding: 0.25rem 0 !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
