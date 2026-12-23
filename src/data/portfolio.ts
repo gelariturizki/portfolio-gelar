@@ -72,19 +72,6 @@ export const HERO_STATS = [
   { value: '38 Karya', label: 'Portofolio Terkurasi' },
 ];
 
-export const TRUSTED_CLIENTS: string[] = [
-  'Pemkab Subang',
-  'Diskominfo Kab. Subang',
-  'Pengadilan Negeri Subang',
-  'KORPRI Kab. Subang',
-  'DPRD Kab. Subang',
-  'PT. TKG Taekwang Indonesia',
-  'Yeuh Industries',
-  'KZ Excelina FC',
-  'Universal Payment',
-  'United Indonesia Subang',
-];
-
 export const QUALIFICATIONS = [
   { label: 'Bahasa', value: 'Indonesia (Mahir), Sunda (Fasih), Inggris (Dasar)' },
   { label: 'Perangkat', value: 'DSLR Camera · Mirrorless Camera · Action Camera · Drone DJI' },

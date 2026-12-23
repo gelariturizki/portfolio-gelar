@@ -158,10 +158,6 @@ export interface LocalizedContent {
     emailSubjectPrefix: string;
     emailFallbackClient: string;
   };
-  clients: {
-    label: string;
-    note: string;
-  };
   whatsappFab: {
     label: string;
     ariaLabel: string;
@@ -487,10 +483,6 @@ export const COPY: Record<Lang, LocalizedContent> = {
       emailSubjectPrefix: 'Permintaan Penawaran',
       emailFallbackClient: 'Calon Klien',
     },
-    clients: {
-      label: 'Instansi & Klien yang Pernah Dilayani',
-      note: 'Tercatat dari rekam jejak penugasan & arsip portofolio',
-    },
     whatsappFab: {
       label: 'Diskusi via WhatsApp',
       ariaLabel: 'Hubungi Gelar Rizki Nugraha melalui WhatsApp',
@@ -814,10 +806,6 @@ export const COPY: Record<Lang, LocalizedContent> = {
       briefClosing: 'Thank you.',
       emailSubjectPrefix: 'Quote Request',
       emailFallbackClient: 'Prospective Client',
-    },
-    clients: {
-      label: 'Institutions & Brands Served',
-      note: 'From verified assignments & portfolio archive',
     },
     whatsappFab: {
       label: 'Chat on WhatsApp',
