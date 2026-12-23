@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Loader2, X } from 'lucide-react';
 import {
-  getDrivePreviewUrl,
-  getDriveViewUrl,
+  getPortfolioEmbedUrl,
+  getPortfolioExternalUrl,
   type PortfolioItem,
 } from '../data/portfolio';
 import { COPY, getCategoryLabel, type Lang } from '../data/i18n';
@@ -80,14 +80,18 @@ export function PortfolioModal({
           {!iframeLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-navy-deep text-slate-300">
               <Loader2 className="h-6 w-6 animate-spin text-gold-light" />
-              <span className="text-xs font-medium">{t.modal.loading}</span>
+              <span className="text-xs font-medium">
+                {item.source === 'youtube' ? t.modal.loadingYoutube : t.modal.loading}
+              </span>
             </div>
           )}
           <iframe
             key={item.id}
-            src={getDrivePreviewUrl(item.id)}
+            src={getPortfolioEmbedUrl(item)}
             title={`${t.previewAriaPrefix} ${item.title}`}
-            allow="autoplay; fullscreen"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setIframeLoaded(true)}
             className="h-full w-full min-h-[280px] border-0 sm:min-h-[380px] lg:min-h-[520px]"
           />
@@ -152,12 +156,12 @@ export function PortfolioModal({
 
           <div className="border-t border-slate-200 bg-surface-alt p-5 dark:border-white/10 dark:bg-dark-canvas">
             <a
-              href={getDriveViewUrl(item.id)}
+              href={getPortfolioExternalUrl(item)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-md bg-navy px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-light dark:bg-gold dark:text-navy-deep dark:hover:bg-gold-light transition-colors"
             >
-              {t.modal.openDrive}
+              {item.source === 'youtube' ? t.modal.openYoutube : t.modal.openDrive}
               <ExternalLink className="h-4 w-4" />
             </a>
 

@@ -2,9 +2,12 @@ export type PortfolioCategory =
   | 'Desain & Fotografi'
   | 'Video Instansi'
   | 'Event & Komersial'
-  | 'UI/UX & Profil';
+  | 'UI/UX & Profil'
+  | 'Live Stream & YouTube';
 
 export type FilterCategory = 'Semua' | PortfolioCategory;
+
+export type PortfolioSource = 'drive' | 'youtube';
 
 export interface PortfolioItem {
   id: string;
@@ -14,6 +17,8 @@ export interface PortfolioItem {
   year: string;
   client: string;
   desc: string;
+  source?: PortfolioSource;
+  externalUrl?: string;
 }
 
 export interface ServiceItem {
@@ -60,7 +65,7 @@ export const HERO_STATS = [
   { value: 'Sejak 2020', label: 'Pengalaman' },
   { value: 'BNSP Madya', label: 'Desainer Multimedia' },
   { value: 'NIB & INAPROC', label: 'Siap Pengadaan' },
-  { value: '28 Karya', label: 'Portofolio Terkurasi' },
+  { value: '38 Karya', label: 'Portofolio Terkurasi' },
 ];
 
 export const QUALIFICATIONS = [
@@ -122,13 +127,14 @@ export const CATEGORIES: FilterCategory[] = [
   'Video Instansi',
   'Event & Komersial',
   'UI/UX & Profil',
+  'Live Stream & YouTube',
 ];
 
 // 6 karya unggulan untuk tampilan awal arsip terkurasi
 export const FEATURED_PORTFOLIO_IDS: string[] = [
   '1SGfRMO94L044MFNiPNprlf_IV_9imunt', // Logo Subang Command Center (Desain & Fotografi)
   '1tjZePmHEoTh2hG-OX9TT1WrnY6ORZdq3', // Video Profil Pengadilan Negeri Subang (Video Instansi)
-  '1lI2AqCRDqd55MSSQrkblwuBbTIi_cFZw', // Senam Subang Ngabret — RANS Carnival (Event & Komersial)
+  'GiGbBUp7qlI', // Podcast KORPRI Subang — "Di Balik Meja Sekda" (Live Stream & YouTube)
   '1Z8EJe9foD8jEDkBnmg2W9Wfgqx-W922D', // Logo ePresensi PPPK Kabupaten Subang (Desain & Fotografi)
   '1vcGgQ7WfD9k9x2cWfo69xG6y44DZgteP', // Sound of War — Fotografi (Desain & Fotografi)
   '1dppHGBOTGlPK7m9LOI7tJvrDa-YFAdTJ', // Flyer Katalog Underrated Player (Desain & Fotografi)
@@ -394,6 +400,118 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     client: 'Proyek Studi Kasus',
     desc: 'Studi kasus design thinking: user interview, journey map, wireframe, dan prototipe hi-fi fitur pemilihan ukuran.',
   },
+
+  // Live Stream & YouTube (10)
+  {
+    id: 'rUrausd4tlM',
+    title: 'LIVE: Subang CSR Award 2026',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Operasional siaran langsung YouTube acara penganugerahan Subang CSR Award 2026 bersama kanal resmi Pemkab Subang.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/rUrausd4tlM?si=Cbh57f9b7x79Ffn0',
+  },
+  {
+    id: 'Wxpp3I4Zsnk',
+    title: 'Edukasi Pencegahan HIV/AIDS Bagi Guru BK',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Siaran langsung kegiatan edukasi pencegahan HIV/AIDS bagi Guru BK dalam rangka memperingati Hari AIDS Sedunia.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/Wxpp3I4Zsnk?si=22re1Ge789t2wuPS',
+  },
+  {
+    id: 'iGQI40f2oSs',
+    title: 'HUT Ke-55 KORPRI Tahun 2026 Tingkat Kab. Subang',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Liputan dan siaran langsung peringatan HUT ke-55 Korps Pegawai Republik Indonesia tingkat Kabupaten Subang.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/iGQI40f2oSs?si=Ikcm9dOozAgC45d3',
+  },
+  {
+    id: 'dqnAp5uTcgc',
+    title: 'LIVE: Subang Innovation Festival 2026',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Siaran langsung rangkaian kegiatan pameran dan inovasi daerah Subang Innovation Festival 2026.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/dqnAp5uTcgc?si=4pYShAu06ZteIPS6',
+  },
+  {
+    id: 'AParOkbLVW8',
+    title: 'Upacara Bendera HUT Ke-81 RI — Kab. Subang',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Operasional live streaming resmi Upacara Bendera peringatan HUT ke-81 Republik Indonesia di Kabupaten Subang.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/AParOkbLVW8?si=c6kHwsMMlelhvNEE',
+  },
+  {
+    id: '9R2JM2IZYp4',
+    title: 'Pengukuhan Paskibraka Kab. Subang 2026',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Siaran langsung prosesi resmi pengukuhan Pasukan Pengibar Bendera Pusaka Kabupaten Subang tahun 2026.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/9R2JM2IZYp4?si=DdoN4CEFNFcfIZmq',
+  },
+  {
+    id: 'IHb52RZ5w1I',
+    title: 'Rapat Paripurna Istimewa DPRD Kab. Subang',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Dukungan teknis dan siaran langsung sidang Rapat Paripurna Istimewa DPRD Kabupaten Subang.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/IHb52RZ5w1I?si=xYsJTU-XAtZRElWe',
+  },
+  {
+    id: 'cLqV4BJLnPU',
+    title: 'Anugerah Pegawai ASN Berprestasi',
+    category: 'Live Stream & YouTube',
+    type: 'Live Streaming',
+    year: '2025',
+    client: 'Pemkab Subang',
+    desc: 'Siaran langsung acara penghargaan Anugerah Pegawai ASN Berprestasi Kabupaten Subang.',
+    source: 'youtube',
+    externalUrl: 'https://www.youtube.com/live/cLqV4BJLnPU?si=Ul9kOEaWfU37zEis',
+  },
+  {
+    id: 'GiGbBUp7qlI',
+    title: 'Podcast KORPRI Subang — "Di Balik Meja Sekda"',
+    category: 'Live Stream & YouTube',
+    type: 'Video Editing',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Penyuntingan video podcast Ekspos Inspirasi "Di Balik Meja Sekda" untuk publikasi kanal resmi YouTube Pemkab Subang.',
+    source: 'youtube',
+    externalUrl: 'https://youtu.be/GiGbBUp7qlI?si=Qkqc3Mgj3E5eVuNW',
+  },
+  {
+    id: '7JNgdxKR9RY',
+    title: 'Podcast KORPRI Subang — "Di Balik Meja Sekda" Ch. 2',
+    category: 'Live Stream & YouTube',
+    type: 'Video Editing',
+    year: '2026',
+    client: 'Pemkab Subang',
+    desc: 'Penyuntingan episode kedua podcast Ekspos Inspirasi "Di Balik Meja Sekda, Ada Rumah yang Tenang" di YouTube Pemkab Subang.',
+    source: 'youtube',
+    externalUrl: 'https://youtu.be/7JNgdxKR9RY?si=dSfxlP79TtepmJ__',
+  },
 ];
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
@@ -515,4 +633,33 @@ export function getDrivePreviewUrl(id: string): string {
 
 export function getDriveViewUrl(id: string): string {
   return `https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing`;
+}
+
+export function getPortfolioThumbUrl(item: PortfolioItem): string {
+  if (item.source === 'youtube') {
+    return `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/maxresdefault.jpg`;
+  }
+  return getDriveThumbUrl(item.id);
+}
+
+export function getPortfolioThumbFallbackUrl(item: PortfolioItem): string | null {
+  if (item.source === 'youtube') {
+    return `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg`;
+  }
+  return null;
+}
+
+export function getPortfolioEmbedUrl(item: PortfolioItem): string {
+  if (item.source === 'youtube') {
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}?rel=0&modestbranding=1`;
+  }
+  return getDrivePreviewUrl(item.id);
+}
+
+export function getPortfolioExternalUrl(item: PortfolioItem): string {
+  if (item.externalUrl) return item.externalUrl;
+  if (item.source === 'youtube') {
+    return `https://www.youtube.com/watch?v=${encodeURIComponent(item.id)}`;
+  }
+  return getDriveViewUrl(item.id);
 }

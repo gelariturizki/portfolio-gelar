@@ -38,6 +38,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
       'Video Instansi': 0,
       'Event & Komersial': 0,
       'UI/UX & Profil': 0,
+      'Live Stream & YouTube': 0,
     };
     for (const item of localizedItems) {
       counts[item.category] += 1;

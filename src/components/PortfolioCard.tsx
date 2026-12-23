@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowUpRight, LayoutGrid, PenTool, PlayCircle, Video } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, PenTool, PlayCircle, Radio, Video } from 'lucide-react';
 import {
-  getDriveThumbUrl,
+  getPortfolioThumbFallbackUrl,
+  getPortfolioThumbUrl,
   type PortfolioCategory,
   type PortfolioItem,
 } from '../data/portfolio';
@@ -33,14 +34,23 @@ const CATEGORY_STYLE: Record<
     surface: 'bg-gradient-to-br from-[#0B3D40] via-[#185657] to-[#6B4036]',
     icon: LayoutGrid,
   },
+  'Live Stream & YouTube': {
+    surface: 'bg-gradient-to-br from-[#072A2D] via-[#0C5C60] to-[#9E422D]',
+    icon: Radio,
+  },
 };
 
 export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [thumbStage, setThumbStage] = useState<'primary' | 'fallback' | 'failed'>('primary');
   const style = CATEGORY_STYLE[item.category];
   const Icon = style.icon;
   const t = COPY[lang].portfolio;
   const categoryLabel = getCategoryLabel(item.category, lang);
+
+  const primaryUrl = getPortfolioThumbUrl(item);
+  const fallbackUrl = getPortfolioThumbFallbackUrl(item);
+  const activeThumbUrl =
+    thumbStage === 'primary' ? primaryUrl : thumbStage === 'fallback' ? fallbackUrl : null;
 
   return (
     <button
@@ -69,13 +79,19 @@ export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
           </div>
         </div>
 
-        {!imgFailed && (
+        {activeThumbUrl && (
           <img
-            src={getDriveThumbUrl(item.id)}
+            src={activeThumbUrl}
             alt={item.title}
             loading="lazy"
             referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
+            onError={() => {
+              if (thumbStage === 'primary' && fallbackUrl) {
+                setThumbStage('fallback');
+              } else {
+                setThumbStage('failed');
+              }
+            }}
             className="relative z-10 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         )}

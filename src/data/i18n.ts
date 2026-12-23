@@ -82,12 +82,14 @@ export interface LocalizedContent {
     categoryLabels: Record<FilterCategory, string>;
     modal: {
       loading: string;
+      loadingYoutube: string;
       closeLabel: string;
       client: string;
       type: string;
       year: string;
       description: string;
       openDrive: string;
+      openYoutube: string;
       prev: string;
       next: string;
     };
@@ -198,7 +200,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
         { value: 'Sejak 2020', label: 'Pengalaman' },
         { value: 'BNSP Madya', label: 'Desainer Multimedia' },
         { value: 'NIB & INAPROC', label: 'Siap Pengadaan' },
-        { value: '28 Karya', label: 'Portofolio Terkurasi' },
+        { value: '38 Karya', label: 'Portofolio Terkurasi' },
       ],
     },
     about: {
@@ -264,7 +266,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
     portfolio: {
       kicker: 'Arsip Terkurasi',
       title: 'Portofolio Karya Terpilih',
-      lead: 'Kumpulan karya nyata yang telah dikerjakan dan terhubung langsung ke arsip Google Drive resmi. Klik setiap kartu untuk melihat pratinjau detail karya.',
+      lead: 'Kumpulan karya nyata yang telah dikerjakan dan terhubung langsung ke arsip Google Drive serta YouTube resmi. Klik setiap kartu untuk melihat pratinjau detail karya.',
       driveBtn: 'Buka Semua di Google Drive',
       filterAriaLabel: 'Filter kategori portofolio',
       searchPlaceholder: 'Cari judul, klien, atau tahun...',
@@ -287,15 +289,18 @@ export const COPY: Record<Lang, LocalizedContent> = {
         'Video Instansi': 'Video Instansi',
         'Event & Komersial': 'Event & Komersial',
         'UI/UX & Profil': 'UI/UX & Profil',
+        'Live Stream & YouTube': 'Live Stream & YouTube',
       },
       modal: {
         loading: 'Memuat pratinjau Google Drive...',
+        loadingYoutube: 'Memuat pemutar YouTube...',
         closeLabel: 'Tutup pratinjau',
         client: 'Klien',
         type: 'Jenis Karya',
         year: 'Tahun',
         description: 'Deskripsi Karya',
         openDrive: 'Buka di Google Drive',
+        openYoutube: 'Tonton di YouTube',
         prev: 'Sebelumnya',
         next: 'Berikutnya',
       },
@@ -509,7 +514,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
         { value: 'Since 2020', label: 'Experience' },
         { value: 'BNSP Mid-Level', label: 'Multimedia Designer' },
         { value: 'NIB & INAPROC', label: 'Procurement Ready' },
-        { value: '28 Works', label: 'Curated Portfolio' },
+        { value: '38 Works', label: 'Curated Portfolio' },
       ],
     },
     about: {
@@ -575,7 +580,7 @@ export const COPY: Record<Lang, LocalizedContent> = {
     portfolio: {
       kicker: 'Curated Archive',
       title: 'Selected Portfolio Works',
-      lead: 'Real completed projects linked directly to the official Google Drive archive. Click any card to preview full project details.',
+      lead: 'Real completed projects linked directly to the official Google Drive and YouTube archives. Click any card to preview full project details.',
       driveBtn: 'Open All in Google Drive',
       filterAriaLabel: 'Filter portfolio categories',
       searchPlaceholder: 'Search title, client, or year...',
@@ -598,15 +603,18 @@ export const COPY: Record<Lang, LocalizedContent> = {
         'Video Instansi': 'Institutional Video',
         'Event & Komersial': 'Events & Commercial',
         'UI/UX & Profil': 'UI/UX & Profile',
+        'Live Stream & YouTube': 'Live Stream & YouTube',
       },
       modal: {
         loading: 'Loading Google Drive preview...',
+        loadingYoutube: 'Loading YouTube player...',
         closeLabel: 'Close preview',
         client: 'Client',
         type: 'Format',
         year: 'Year',
         description: 'Project Description',
         openDrive: 'Open in Google Drive',
+        openYoutube: 'Watch on YouTube',
         prev: 'Previous',
         next: 'Next',
       },
@@ -959,6 +967,66 @@ const PORTFOLIO_EN: Record<
     type: 'UI/UX Research & Design',
     client: 'Case Study Project',
     desc: 'Design thinking case study: user interviews, journey map, wireframes, and hi-fi prototype for size selection.',
+  },
+  rUrausd4tlM: {
+    title: 'LIVE: Subang CSR Award 2026',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'YouTube live stream operations for the Subang CSR Award 2026 ceremony on the official Pemkab Subang channel.',
+  },
+  Wxpp3I4Zsnk: {
+    title: 'HIV/AIDS Prevention Seminar for School Counselors',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Live broadcast of an HIV/AIDS prevention education session for school counselors marking World AIDS Day.',
+  },
+  iGQI40f2oSs: {
+    title: '55th KORPRI Anniversary 2026 — Subang Regency',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Coverage and live streaming of the 55th Indonesian Civil Servants Corps anniversary at the regency level.',
+  },
+  dqnAp5uTcgc: {
+    title: 'LIVE: Subang Innovation Festival 2026',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Live streaming coverage of regional innovation showcases at Subang Innovation Festival 2026.',
+  },
+  AParOkbLVW8: {
+    title: '81st Independence Day Flag Ceremony — Subang',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Official live broadcast production of Indonesia’s 81st Independence Day flag ceremony in Subang Regency.',
+  },
+  '9R2JM2IZYp4': {
+    title: 'Subang Paskibraka Inauguration 2026',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Live broadcast of the official 2026 flag-raising troop inauguration ceremony in Subang Regency.',
+  },
+  IHb52RZ5w1I: {
+    title: 'DPRD Subang Special Plenary Session',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Technical support and live streaming for the Special Plenary Session of the Subang Regional Council.',
+  },
+  cLqV4BJLnPU: {
+    title: 'Outstanding Civil Servant Awards',
+    type: 'Live Streaming',
+    client: 'Subang Regency Govt.',
+    desc: 'Live streaming of the Outstanding ASN Employee Awards ceremony in Subang Regency.',
+  },
+  GiGbBUp7qlI: {
+    title: 'KORPRI Subang Podcast — "Behind the Secretary’s Desk"',
+    type: 'Video Editing',
+    client: 'Subang Regency Govt.',
+    desc: 'Video editing for the Ekspos Inspirasi podcast episode published on the official Pemkab Subang YouTube channel.',
+  },
+  '7JNgdxKR9RY': {
+    title: 'KORPRI Subang Podcast — "Behind the Secretary’s Desk" Ch. 2',
+    type: 'Video Editing',
+    client: 'Subang Regency Govt.',
+    desc: 'Video editing for Chapter 2 of the Ekspos Inspirasi podcast published on the official Pemkab Subang YouTube channel.',
   },
 };
 
