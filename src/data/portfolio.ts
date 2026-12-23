@@ -550,10 +550,11 @@ export const LEGAL_ITEMS: LegalItem[] = [
   {
     title: 'NIB Perorangan (OSS)',
     subtitle: 'Skala Usaha Mikro — Terbit 23 Juni 2025',
-    desc: 'Bidang usaha KBLI 74199 (Aktivitas Desain Khusus Lainnya YTDL) terdaftar resmi melalui sistem OSS.',
+    desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain grafis dan komunikasi visual manual maupun digital (brand, logo, iklan, infografik, stasioneri). Risiko Rendah, status Terbit sejak Jan 2020.',
     details: [
       { label: 'NIB', value: '2306250041213', copyable: true },
-      { label: 'KBLI', value: '74199', copyable: true },
+      { label: 'KBLI 2025', value: '74192', copyable: true },
+      { label: 'No. Kegiatan', value: '202612-2312-0757-1223-916', copyable: true },
     ],
   },
   {

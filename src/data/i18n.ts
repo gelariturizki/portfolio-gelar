@@ -351,10 +351,11 @@ export const COPY: Record<Lang, LocalizedContent> = {
         {
           title: 'NIB Perorangan (OSS)',
           subtitle: 'Skala Usaha Mikro — Terbit 23 Juni 2025',
-          desc: 'Bidang usaha KBLI 74199 (Aktivitas Desain Khusus Lainnya YTDL) terdaftar resmi melalui sistem OSS.',
+          desc: 'Bidang usaha KBLI 2025 — 74192 (Aktivitas Desain Grafis/Komunikasi Visual) untuk jasa desain grafis dan komunikasi visual manual maupun digital (brand, logo, iklan, infografik, stasioneri). Risiko Rendah, status Terbit sejak Jan 2020.',
           details: [
             { label: 'NIB', value: '2306250041213', copyable: true },
-            { label: 'KBLI', value: '74199', copyable: true },
+            { label: 'KBLI 2025', value: '74192', copyable: true },
+            { label: 'No. Kegiatan', value: '202612-2312-0757-1223-916', copyable: true },
           ],
         },
         {
@@ -665,10 +666,11 @@ export const COPY: Record<Lang, LocalizedContent> = {
         {
           title: 'Business Registration (NIB / OSS)',
           subtitle: 'Micro Enterprise — Issued June 23, 2025',
-          desc: 'Registered under KBLI 74199 (Other Specialized Design Activities) via Indonesia’s OSS system.',
+          desc: 'Registered under KBLI 2025 — 74192 (Graphic Design / Visual Communication Activities) covering manual and digital design for brand identity, logos, advertising, infographics, and stationery. Low Risk, issued since Jan 2020.',
           details: [
             { label: 'NIB', value: '2306250041213', copyable: true },
-            { label: 'KBLI', value: '74199', copyable: true },
+            { label: 'KBLI 2025', value: '74192', copyable: true },
+            { label: 'Activity No.', value: '202612-2312-0757-1223-916', copyable: true },
           ],
         },
         {
