@@ -71,12 +71,14 @@ export function ContactSection({
   return (
     <section
       id="kontak"
-      className="border-t border-slate-200 bg-surface-alt py-20 dark:border-white/10 dark:bg-dark-surface lg:py-24"
+      className="print-contact-section border-t border-slate-200 bg-surface-alt py-20 dark:border-white/10 dark:bg-dark-surface lg:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">{t.kicker}</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+          <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
+            {t.kicker}
+          </p>
+          <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
             {t.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -84,8 +86,8 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+        <div className="print-contact-grid mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="print-contact-panel lg:col-span-5">
             <h3 className="text-lg font-bold text-navy dark:text-white">{t.infoTitle}</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {t.infoLead}
@@ -161,7 +163,7 @@ export function ContactSection({
             </dl>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-dark-card sm:p-8 lg:col-span-7">
+          <div className="no-print rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-dark-card sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="text-lg font-bold text-navy dark:text-white">{t.formTitle}</h3>

@@ -57,7 +57,7 @@ export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
       type="button"
       onClick={() => onSelect(item)}
       aria-label={`${t.previewAriaPrefix} ${item.title}`}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-all duration-200 hover:border-slate-300 hover:shadow-[0_10px_28px_rgba(12,92,96,0.10)] dark:border-white/10 dark:bg-dark-card dark:hover:border-gold/40 dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
+      className="print-portfolio-card group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition-all duration-200 hover:border-slate-300 hover:shadow-[0_10px_28px_rgba(12,92,96,0.10)] dark:border-white/10 dark:bg-dark-card dark:hover:border-gold/40 dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-deep">
         <div
@@ -83,7 +83,7 @@ export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
           <img
             src={activeThumbUrl}
             alt={item.title}
-            loading="lazy"
+            loading="eager"
             referrerPolicy="no-referrer"
             onError={() => {
               if (thumbStage === 'primary' && fallbackUrl) {
@@ -118,7 +118,7 @@ export function PortfolioCard({ item, lang, onSelect }: PortfolioCardProps) {
           <span className="truncate font-medium text-slate-600 dark:text-slate-300">
             {item.client}
           </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-navy dark:text-gold-light whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="no-print inline-flex items-center gap-1 font-semibold text-navy dark:text-gold-light whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
             {t.previewCta}
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>

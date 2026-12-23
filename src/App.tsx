@@ -6,7 +6,12 @@ import { ContactSection } from './components/ContactSection';
 import { CopyButton } from './components/CopyButton';
 import { HeroCursor } from './components/HeroCursor';
 import { HeroMultimedia3D } from './components/HeroMultimedia3D';
-import { DRIVE_FOLDER_URL, SOFTWARE_LIST } from './data/portfolio';
+import {
+  CONTACT_EMAIL,
+  DRIVE_FOLDER_URL,
+  SOFTWARE_LIST,
+  WHATSAPP_DISPLAY,
+} from './data/portfolio';
 import { COPY, type Lang } from './data/i18n';
 
 type Theme = 'light' | 'dark';
@@ -56,6 +61,27 @@ export default function App() {
     }
   }, [lang, t.metaTitle]);
 
+  useEffect(() => {
+    let wasDark = false;
+    const handleBeforePrint = () => {
+      wasDark = document.documentElement.classList.contains('dark');
+      if (wasDark) {
+        document.documentElement.classList.remove('dark');
+      }
+    };
+    const handleAfterPrint = () => {
+      if (wasDark) {
+        document.documentElement.classList.add('dark');
+      }
+    };
+    window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('afterprint', handleAfterPrint);
+    return () => {
+      window.removeEventListener('beforeprint', handleBeforePrint);
+      window.removeEventListener('afterprint', handleAfterPrint);
+    };
+  }, []);
+
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
@@ -79,14 +105,36 @@ export default function App() {
         <section
           id="beranda"
           ref={heroSectionRef}
-          className="hero-backdrop hero-custom-cursor relative overflow-hidden border-b border-slate-200 text-navy transition-colors duration-200 dark:border-white/10 dark:text-white"
+          className="print-hero hero-backdrop hero-custom-cursor relative overflow-hidden border-b border-slate-200 text-navy transition-colors duration-200 dark:border-white/10 dark:text-white"
         >
           <HeroCursor sectionRef={heroSectionRef} />
 
-          <div className="relative z-10 mx-auto max-w-[1200px] px-6 py-14 lg:px-8 lg:py-20">
+          <div className="print-hero-inner relative z-10 mx-auto max-w-[1200px] px-6 py-14 lg:px-8 lg:py-20">
+            <div className="print-brand-bar hidden items-center justify-between gap-4 border-b border-white/20 pb-5 mb-6">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-1.5 shadow-sm">
+                  <img
+                    src="./assets/aistudio/Logo_GR_46eba85a.png"
+                    alt="Logo Gelar Rizki Nugraha"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#7BE0CE]">
+                    Profil &amp; Portofolio
+                  </p>
+                  <p className="font-mono text-xs text-white/85">gelart.site</p>
+                </div>
+              </div>
+              <div className="text-right font-mono text-[11px] leading-relaxed text-white/90">
+                <p>{WHATSAPP_DISPLAY}</p>
+                <p>{CONTACT_EMAIL}</p>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-              <div className="lg:col-span-7">
-                <p className="text-xs font-semibold tracking-wide text-gold-dark dark:text-coral-light">
+              <div className="lg:col-span-7 print-hero-copy">
+                <p className="print-hero-kicker text-xs font-semibold tracking-wide text-gold-dark dark:text-coral-light">
                   {t.hero.kickerLeft}
                   <span aria-hidden="true" className="mx-2 text-coral">
                     ·
@@ -94,15 +142,15 @@ export default function App() {
                   {t.hero.kickerRight}
                 </p>
 
-                <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-navy dark:text-white sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+                <h1 className="print-hero-title mt-4 text-4xl font-extrabold tracking-tight text-navy dark:text-white sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
                   Gelar Rizki Nugraha
                 </h1>
 
-                <p className="mt-3 text-lg font-medium text-slate-700 dark:text-slate-200 sm:text-xl">
+                <p className="print-hero-subtitle mt-3 text-lg font-medium text-slate-700 dark:text-slate-200 sm:text-xl">
                   {t.hero.subtitle}
                 </p>
 
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="print-hero-lead mt-5 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
                   {t.hero.lead}
                 </p>
 
@@ -145,33 +193,34 @@ export default function App() {
             </div>
 
             {/* Individual bordered containers for each intro summary stat */}
-            <dl className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="print-stats-grid mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {t.hero.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-slate-200/90 bg-white/95 p-5 transition-colors duration-200 dark:border-white/15 dark:bg-[#0B3236]/85"
+                  className="print-stat-card rounded-xl border border-slate-200/90 bg-white/95 p-5 transition-colors duration-200 dark:border-white/15 dark:bg-[#0B3236]/85"
                 >
-                  <dd className="text-xl font-bold tracking-tight text-navy tabular-nums dark:text-white sm:text-2xl">
+                  <dd className="print-stat-value text-xl font-bold tracking-tight text-navy tabular-nums dark:text-white sm:text-2xl">
                     {stat.value}
                   </dd>
-                  <dt className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-300">
+                  <dt className="print-stat-label mt-1 text-xs font-medium text-slate-500 dark:text-slate-300">
                     {stat.label}
                   </dt>
                 </div>
               ))}
             </dl>
           </div>
+          <div className="print-accent-stripe hidden" aria-hidden="true" />
         </section>
 
         {/* Tentang & Kompetensi Profesional */}
         <section id="tentang" className="bg-white py-20 dark:bg-dark-canvas lg:py-24">
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="print-about-grid grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-7">
-                <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+                <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                   {t.about.kicker}
                 </p>
-                <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+                <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
                   {t.about.title}
                 </h2>
 
@@ -194,7 +243,7 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-5 lg:pt-8">
-                <div className="rounded-xl border border-slate-200 bg-surface-alt p-6 dark:border-white/10 dark:bg-dark-card sm:p-8">
+                <div className="print-summary-card rounded-xl border border-slate-200 bg-surface-alt p-6 dark:border-white/10 dark:bg-dark-card sm:p-8">
                   <h3 className="text-lg font-bold text-navy dark:text-white">
                     {t.about.summaryTitle}
                   </h3>
@@ -232,10 +281,10 @@ export default function App() {
         >
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                 {t.services.kicker}
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+              <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
                 {t.services.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -243,11 +292,11 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="print-services-grid mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {t.services.items.map((service, idx) => (
                 <article
                   key={service.index}
-                  className="flex flex-col border-t border-slate-200 pt-6 dark:border-white/15"
+                  className="print-service-card flex flex-col border-t border-slate-200 pt-6 dark:border-white/15"
                 >
                   <span className="font-mono text-xs font-semibold text-gold-dark dark:text-gold-light tabular-nums">
                     {service.index}.
@@ -282,10 +331,10 @@ export default function App() {
         >
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                 {t.workflow.kicker}
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+              <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
                 {t.workflow.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -293,11 +342,11 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="print-workflow-grid mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {t.workflow.steps.map((step) => (
                 <div
                   key={step.index}
-                  className="border-t-2 border-navy pt-6 dark:border-gold-light/70"
+                  className="print-workflow-step border-t-2 border-navy pt-6 dark:border-gold-light/70"
                 >
                   <span className="font-mono text-2xl font-semibold text-gold-dark dark:text-gold-light tabular-nums">
                     {step.index}
@@ -321,10 +370,10 @@ export default function App() {
         >
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                 {t.legality.kicker}
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+              <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
                 {t.legality.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -332,11 +381,11 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="print-legal-grid mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
               {t.legality.items.map((item) => (
                 <article
                   key={item.title}
-                  className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-dark-card sm:p-7"
+                  className="print-legal-card flex flex-col rounded-xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-dark-card sm:p-7"
                 >
                   <h3 className="text-lg font-bold text-navy dark:text-white">{item.title}</h3>
                   <p className="mt-1 text-xs font-semibold text-gold-dark dark:text-gold-light">
@@ -385,11 +434,11 @@ export default function App() {
               <h3 className="text-xl font-bold text-navy dark:text-white">
                 {t.legality.educationTitle}
               </h3>
-              <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
+              <div className="print-edu-list mt-5 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
                 {t.legality.education.map((edu) => (
                   <div
                     key={edu.title}
-                    className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                    className="print-edu-row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                   >
                     <span className="font-mono text-xs font-medium text-slate-500 tabular-nums dark:text-slate-400 sm:col-span-3">
                       {edu.period}
@@ -415,10 +464,10 @@ export default function App() {
         >
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                 {t.experience.kicker}
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+              <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
                 {t.experience.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -426,11 +475,11 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mt-12 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
+            <div className="print-exp-list mt-12 divide-y divide-slate-200 border-y border-slate-200 dark:divide-white/10 dark:border-white/10">
               {t.experience.items.map((exp) => (
                 <article
                   key={`${exp.period}-${exp.role}`}
-                  className="grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:gap-8"
+                  className="print-exp-item grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:gap-8"
                 >
                   <div className="md:col-span-3">
                     <span className="font-mono text-xs font-medium text-gold-dark dark:text-gold-light tabular-nums">
@@ -464,9 +513,10 @@ export default function App() {
         />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white dark:border-white/10 dark:bg-dark-canvas">
+      <footer className="print-footer border-t border-slate-200 bg-white dark:border-white/10 dark:bg-dark-canvas">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center lg:px-8">
           <p>{t.footer.copyright}</p>
+          <p className="hidden print:block font-mono text-[10px] text-navy">gelart.site</p>
           <div className="no-print flex items-center gap-6 font-medium text-navy dark:text-slate-200">
             <a
               href={DRIVE_FOLDER_URL}

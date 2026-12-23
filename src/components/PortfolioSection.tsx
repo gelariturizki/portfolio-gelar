@@ -95,10 +95,10 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
       <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-gold-dark dark:text-gold-light">
+            <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
               {t.kicker}
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
+            <h2 className="print-section-title mt-2 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-4xl">
               {t.title}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
@@ -109,14 +109,14 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
             href={DRIVE_FOLDER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:border-navy hover:bg-slate-50 dark:border-white/15 dark:bg-dark-card dark:text-white dark:hover:border-gold/50 dark:hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 md:self-auto"
+            className="no-print inline-flex items-center gap-2 self-start rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:border-navy hover:bg-slate-50 dark:border-white/15 dark:bg-dark-card dark:text-white dark:hover:border-gold/50 dark:hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 md:self-auto"
           >
             {t.driveBtn}
             <ExternalLink className="h-4 w-4" />
           </a>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-y border-slate-200 py-4 dark:border-white/10 lg:flex-row lg:items-center lg:justify-between">
+        <div className="no-print mt-10 flex flex-col gap-4 border-y border-slate-200 py-4 dark:border-white/10 lg:flex-row lg:items-center lg:justify-between">
           <div
             role="tablist"
             aria-label={t.filterAriaLabel}
@@ -210,7 +210,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="print-portfolio-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {visibleItems.map((item) => (
                   <PortfolioCard
                     key={item.id}
@@ -222,7 +222,7 @@ export function PortfolioSection({ lang }: PortfolioSectionProps) {
               </div>
 
               {(remainingCount > 0 || canShowLess) && (
-                <div className="mt-10 flex flex-col items-center gap-3">
+                <div className="no-print mt-10 flex flex-col items-center gap-3">
                   <p className="font-mono text-xs tabular-nums text-slate-500 dark:text-slate-400">
                     {t.showingPrefix} {visibleItems.length} {t.showingOf} {filteredItems.length}{' '}
                     {t.showingSuffix}

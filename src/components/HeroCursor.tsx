@@ -120,7 +120,7 @@ export function HeroCursor({ sectionRef }: HeroCursorProps) {
   }, [sectionRef]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden hidden md:block">
+    <div aria-hidden="true" className="no-print pointer-events-none absolute inset-0 z-30 overflow-hidden hidden md:block">
       <div
         ref={ringRef}
         className="absolute top-0 left-0 h-9 w-9 rounded-full border-[1.5px] border-navy/50 opacity-0 transition-[opacity,background-color,border-color] duration-150 data-[active=true]:border-coral data-[active=true]:bg-coral/10 dark:border-gold-light/65 dark:data-[active=true]:border-coral-light dark:data-[active=true]:bg-coral/15"
