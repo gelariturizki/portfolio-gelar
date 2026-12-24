@@ -72,6 +72,49 @@
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
+.hero-stat-card {
+  transition: border-color 220ms ease, box-shadow 250ms ease, transform 220ms ease;
+}
+
+.hero-stat-card:hover {
+  border-color: rgba(40, 156, 140, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(40, 156, 140, 0.22),
+    0 0 22px rgba(40, 156, 140, 0.28),
+    0 10px 22px -12px rgba(12, 92, 96, 0.24);
+  transform: translateY(-2px);
+}
+
+.dark .hero-stat-card:hover {
+  border-color: rgba(77, 196, 178, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(77, 196, 178, 0.34),
+    0 0 26px rgba(77, 196, 178, 0.34),
+    0 0 44px rgba(40, 156, 140, 0.16);
+  transform: translateY(-2px);
+}
+
+.app-logo-card {
+  transition: border-color 220ms ease, box-shadow 250ms ease, transform 220ms ease;
+}
+
+.app-logo-card:hover {
+  border-color: rgba(40, 156, 140, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(40, 156, 140, 0.16),
+    0 0 18px rgba(40, 156, 140, 0.2),
+    0 8px 18px -12px rgba(12, 92, 96, 0.2);
+  transform: translateY(-2px);
+}
+
+.dark .app-logo-card:hover {
+  border-color: rgba(77, 196, 178, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(77, 196, 178, 0.26),
+    0 0 22px rgba(77, 196, 178, 0.22);
+  transform: translateY(-2px);
+}
+
 @media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-custom-cursor,
   .hero-custom-cursor a,
@@ -258,7 +301,7 @@
     margin-top: 0.2rem !important;
   }
 
-  /* About & Qualification Summary */
+  /* About & Three Principle Cards */
   #tentang {
     background: #FFFFFF !important;
     border-top: none !important;
@@ -270,7 +313,7 @@
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     gap: 1rem !important;
-    align-items: start !important;
+    align-items: center !important;
   }
 
   .print-about-grid > div:first-child {
@@ -283,34 +326,98 @@
   }
 
   .print-about-grid p {
-    font-size: 9.4px !important;
-    line-height: 1.5 !important;
+    font-size: 9px !important;
+    line-height: 1.48 !important;
   }
 
-  .print-summary-card {
+  .print-skill-tags {
+    margin-top: 0.55rem !important;
+    gap: 0.3rem !important;
+  }
+
+  .print-skill-tags li {
+    font-size: 7.5px !important;
+    padding: 0.2rem 0.45rem !important;
+    border-radius: 5px !important;
     background: #EEF8F6 !important;
-    border: 1px solid #C9E3DF !important;
-    border-top: 3px solid #289C8C !important;
-    border-radius: 10px !important;
-    padding: 0.8rem 0.9rem !important;
+    border: 1px solid #BFDCD7 !important;
+    color: #0C5C60 !important;
   }
 
-  .print-summary-card h3 {
-    font-size: 11.5px !important;
+  .print-principles-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.45rem !important;
   }
 
-  .print-summary-card dl {
-    margin-top: 0.4rem !important;
+  .print-principle-card {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    background: #F4F9F8 !important;
+    border: 1px solid #D3E4E1 !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 0.6rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  .print-summary-card dl > div {
-    padding-top: 0.4rem !important;
-    padding-bottom: 0.4rem !important;
+  .print-principle-icon {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    flex-shrink: 0 !important;
   }
 
-  .print-summary-card dd {
-    font-size: 8.8px !important;
+  .print-principle-icon svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  .print-principle-card h3 {
+    font-size: 9.6px !important;
+    color: #0C5C60 !important;
+    margin-top: 0 !important;
+  }
+
+  .print-principle-card p {
+    font-size: 7.8px !important;
+    line-height: 1.36 !important;
     margin-top: 0.12rem !important;
+  }
+
+  /* Creative Apps Strip */
+  .print-apps-band {
+    background: #FFFFFF !important;
+    border-top: 1px solid #DCE9E7 !important;
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.65rem !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-apps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 0.35rem !important;
+    margin-top: 0.45rem !important;
+  }
+
+  .print-app-card {
+    padding: 0.4rem 0.2rem !important;
+    gap: 0.25rem !important;
+    border-radius: 7px !important;
+    background: #F8FBFB !important;
+    border: 1px solid #DCE9E7 !important;
+  }
+
+  .print-app-card img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .print-app-card span {
+    font-size: 7px !important;
   }
 
   /* Services */

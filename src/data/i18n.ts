@@ -41,15 +41,13 @@ export interface LocalizedContent {
   about: {
     kicker: string;
     title: string;
-    p1Start: string;
-    p1Rest: string;
-    p2Start: string;
-    p2Role: string;
-    p2Rest: string;
-    p3: string;
-    summaryTitle: string;
-    qualifications: { label: string; value: string }[];
-    softwareLabel: string;
+    paragraphs: string[];
+    skillTags: string[];
+    principles: { id: 'clarity' | 'detail' | 'process'; title: string; desc: string }[];
+  };
+  apps: {
+    kicker: string;
+    note: string;
   };
   services: {
     kicker: string;
@@ -205,29 +203,48 @@ export const COPY: Record<Lang, LocalizedContent> = {
         { value: 'Sejak 2020', label: 'Pengalaman' },
         { value: 'BNSP Madya', label: 'Desainer Multimedia' },
         { value: 'NIB & INAPROC', label: 'Siap Pengadaan' },
-        { value: '38 Karya', label: 'Portofolio Terkurasi' },
+        { value: '25+ Karya', label: 'Portofolio Terkurasi' },
       ],
     },
     about: {
       kicker: 'Profil Penyedia',
-      title: 'Tentang & Kompetensi Profesional',
-      p1Start: 'Gelar Rizki Nugraha, S.Kom',
-      p1Rest:
-        'adalah penyedia jasa perorangan di bidang multimedia kreatif yang berdomisili di Kalijati, Kabupaten Subang, Provinsi Jawa Barat. Lulusan S1 Sistem Informasi Universitas Subang (2021) yang mengutamakan ketepatan detail, kejelasan pesan visual, dan kepatuhan administrasi dalam setiap proyek.',
-      p2Start:
-        'Berpengalaman menangani kebutuhan komunikasi visual, pengembangan sistem informasi berbasis multimedia, dokumentasi kegiatan resmi, hingga produksi video profil instansi—termasuk penugasan langsung sebagai',
-      p2Role: 'Multimedia Developer',
-      p2Rest: 'di Dinas Komunikasi dan Informatika Kabupaten Subang.',
-      p3: 'Seluruh keluaran pekerjaan disusun secara terukur sesuai Kerangka Acuan Kerja (KAK), pedoman identitas lembaga, serta jadwal pelaksanaan yang disepakati bersama Pemberi Tugas.',
-      summaryTitle: 'Ringkasan Kualifikasi',
-      qualifications: [
-        { label: 'Bahasa', value: 'Indonesia (Mahir), Sunda (Fasih), Inggris (Dasar)' },
+      title: 'Multimedia Kreatif yang Komunikatif',
+      paragraphs: [
+        'Halo! Saya Gelar Rizki Nugraha, lulusan Sistem Informasi yang berfokus pada multimedia kreatif untuk instansi pemerintah, lembaga publik, dan korporat. Saya membantu menerjemahkan kebutuhan komunikasi menjadi identitas visual, video profil, dokumentasi kegiatan, serta aset digital yang jelas pesannya dan siap digunakan.',
+        'Pengalaman sebagai Multimedia Developer di Dinas Komunikasi dan Informatika Kabupaten Subang membentuk cara kerja saya: mengutamakan ketepatan detail, kejelasan pesan visual, dan kepatuhan administrasi dalam setiap proyek. Setiap keluaran disusun secara terukur mengikuti Kerangka Acuan Kerja (KAK), pedoman identitas lembaga, dan jadwal pelaksanaan yang disepakati — dari tahap konsep dan praproduksi, produksi dan penyuntingan, hingga finalisasi dan serah terima file master.',
+        'Bagi saya, karya multimedia yang baik bukan hanya menarik dilihat, tetapi juga mudah dipahami audiens, tepat guna bagi pemberi tugas, dan tertib secara administrasi. Karena itu saya terus mengembangkan keterampilan di bidang desain, videografi, dan teknologi digital agar setiap proyek memberi dampak komunikasi yang nyata.',
+      ],
+      skillTags: [
+        'Desain Grafis',
+        'Identitas Visual',
+        'Video Profil Instansi',
+        'Editing Video',
+        'Dokumentasi Kegiatan',
+        'Fotografi',
+        'Live Streaming',
+        'UI/UX',
+      ],
+      principles: [
         {
-          label: 'Perangkat',
-          value: 'DSLR Camera · Mirrorless Camera · Action Camera · Drone DJI',
+          id: 'clarity',
+          title: 'Pesan Jelas, Visual Kuat',
+          desc: 'Setiap desain dan video dirancang agar pesan utamanya langsung tertangkap audiens, dengan komposisi, tipografi, dan ritme visual yang terarah.',
+        },
+        {
+          id: 'detail',
+          title: 'Detail Kecil, Dampak Besar',
+          desc: 'Saya memperhatikan hal-hal yang sering luput: komposisi frame, konsistensi warna, kerapian tipografi, kejernihan audio, sampai timing subtitle dan transisi. Detail kecil yang dijaga dengan benar membuat karya terasa lebih profesional, nyaman ditonton, dan tetap enak dilihat berulang kali.',
+        },
+        {
+          id: 'process',
+          title: 'Proses Terukur',
+          desc: 'Alur kerja terdokumentasi dari konsultasi, konsep, produksi, revisi terarah, sampai serah terima — sehingga mutu dan ketepatan waktu tetap terjaga.',
         },
       ],
-      softwareLabel: 'Perangkat Lunak',
+    },
+    apps: {
+      kicker: 'Aplikasi & Perangkat Lunak',
+      note: 'Perangkat utama yang digunakan dalam produksi harian',
     },
     services: {
       kicker: 'Ruang Lingkup',
@@ -529,29 +546,48 @@ export const COPY: Record<Lang, LocalizedContent> = {
         { value: 'Since 2020', label: 'Experience' },
         { value: 'BNSP Mid-Level', label: 'Multimedia Designer' },
         { value: 'NIB & INAPROC', label: 'Procurement Ready' },
-        { value: '38 Works', label: 'Curated Portfolio' },
+        { value: '25+ Works', label: 'Curated Portfolio' },
       ],
     },
     about: {
       kicker: 'Provider Profile',
-      title: 'About & Professional Competencies',
-      p1Start: 'Gelar Rizki Nugraha, S.Kom',
-      p1Rest:
-        'is an independent creative multimedia provider based in Kalijati, Subang Regency, West Java, Indonesia. A Bachelor of Information Systems graduate from Universitas Subang (2021) focused on precision, visual clarity, and administrative compliance in every project.',
-      p2Start:
-        'Experienced in visual communication, multimedia-driven information systems, official event coverage, and institutional profile video production—including direct assignment as a',
-      p2Role: 'Multimedia Developer',
-      p2Rest: 'at the Department of Communication and Informatics (Diskominfo) of Subang Regency.',
-      p3: 'All deliverables are structured according to the Terms of Reference (ToR), institutional brand guidelines, and the project schedule agreed upon with the client.',
-      summaryTitle: 'Qualification Summary',
-      qualifications: [
-        { label: 'Languages', value: 'Indonesian (Native), Sundanese (Fluent), English (Basic)' },
+      title: 'Communicative Creative Multimedia',
+      paragraphs: [
+        "Hello! I'm Gelar Rizki Nugraha, an Information Systems graduate focused on creative multimedia for government institutions, public agencies, and businesses. I help turn communication goals into clear, ready-to-use visual identities, institutional profile videos, event documentation, and digital assets.",
+        'My experience as a Multimedia Developer at the Department of Communication and Informatics (Diskominfo) of Subang Regency shaped how I work: prioritizing precision, visual clarity, and administrative compliance in every project. Every deliverable is structured carefully around the Terms of Reference (ToR), institutional brand guidelines, and agreed timelines — from concept and pre-production, production and editing, through final delivery of master files.',
+        'To me, great multimedia work is not only visually appealing, but also easy for audiences to understand, purposeful for stakeholders, and administratively sound. That is why I continuously sharpen my skills across design, videography, and digital technology so every project delivers real communication impact.',
+      ],
+      skillTags: [
+        'Graphic Design',
+        'Visual Identity',
+        'Institutional Video',
+        'Video Editing',
+        'Event Documentation',
+        'Photography',
+        'Live Streaming',
+        'UI/UX',
+      ],
+      principles: [
         {
-          label: 'Equipment & Devices',
-          value: 'DSLR Camera · Mirrorless Camera · Action Camera · DJI Drone',
+          id: 'clarity',
+          title: 'Clear Message, Strong Visuals',
+          desc: 'Every design and video is crafted so its core message lands immediately, driven by intentional composition, typography, and visual pacing.',
+        },
+        {
+          id: 'detail',
+          title: 'Small Details, Big Impact',
+          desc: 'I pay close attention to details that are often overlooked: frame composition, color consistency, typographic polish, audio clarity, subtitle timing, and transitions. Getting the small things right makes every piece feel more professional, effortless to watch, and rewarding to revisit.',
+        },
+        {
+          id: 'process',
+          title: 'Structured Process',
+          desc: 'A documented workflow from consultation, concept, production, and focused revisions through final handover — keeping quality and deadlines on track.',
         },
       ],
-      softwareLabel: 'Software & Tools',
+    },
+    apps: {
+      kicker: 'Tools & Software',
+      note: 'Core creative applications used in daily production',
     },
     services: {
       kicker: 'Scope of Work',

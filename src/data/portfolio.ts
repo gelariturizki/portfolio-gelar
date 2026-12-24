@@ -69,7 +69,23 @@ export const HERO_STATS = [
   { value: 'Sejak 2020', label: 'Pengalaman' },
   { value: 'BNSP Madya', label: 'Desainer Multimedia' },
   { value: 'NIB & INAPROC', label: 'Siap Pengadaan' },
-  { value: '38 Karya', label: 'Portofolio Terkurasi' },
+  { value: '25+ Karya', label: 'Portofolio Terkurasi' },
+];
+
+export interface CreativeApp {
+  name: string;
+  src: string;
+}
+
+export const CREATIVE_APPS: CreativeApp[] = [
+  { name: 'Premiere Pro', src: './assets/apps/premiere.svg' },
+  { name: 'Photoshop', src: './assets/apps/photoshop.svg' },
+  { name: 'After Effects', src: './assets/apps/after_effects.svg' },
+  { name: 'Lightroom', src: './assets/apps/lightroom.svg' },
+  { name: 'CorelDRAW', src: './assets/apps/coreldraw.svg' },
+  { name: 'Figma', src: './assets/apps/figma.svg' },
+  { name: 'OBS Studio', src: './assets/apps/obs.svg' },
+  { name: 'CapCut', src: './assets/apps/capcut.svg' },
 ];
 
 export const QUALIFICATIONS = [

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUp, ExternalLink, Printer } from 'lucide-react';
+import { ArrowRight, ArrowUp, ExternalLink, Focus, Layers, Printer, Sparkles } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ContactSection } from './components/ContactSection';
@@ -9,8 +9,8 @@ import { HeroMultimedia3D } from './components/HeroMultimedia3D';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import {
   CONTACT_EMAIL,
+  CREATIVE_APPS,
   DRIVE_FOLDER_URL,
-  SOFTWARE_LIST,
   WHATSAPP_DISPLAY,
 } from './data/portfolio';
 import { COPY, type Lang } from './data/i18n';
@@ -198,7 +198,7 @@ export default function App() {
               {t.hero.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="print-stat-card rounded-xl border border-slate-200/90 bg-white/95 p-5 transition-colors duration-200 dark:border-white/15 dark:bg-[#0B3236]/85"
+                  className="hero-stat-card print-stat-card rounded-xl border border-slate-200/90 bg-white/95 p-5 dark:border-white/15 dark:bg-[#0B3236]/85"
                 >
                   <dd className="print-stat-value text-xl font-bold tracking-tight text-navy tabular-nums dark:text-white sm:text-2xl">
                     {stat.value}
@@ -213,10 +213,10 @@ export default function App() {
           <div className="print-accent-stripe hidden" aria-hidden="true" />
         </section>
 
-        {/* Tentang & Kompetensi Profesional */}
+        {/* Profil Penyedia / Tentang */}
         <section id="tentang" className="bg-white py-20 dark:bg-dark-canvas lg:py-24">
           <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-            <div className="print-about-grid grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="print-about-grid grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
                   {t.about.kicker}
@@ -226,52 +226,95 @@ export default function App() {
                 </h2>
 
                 <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                  <p>
-                    <strong className="font-semibold text-navy dark:text-white">
-                      {t.about.p1Start}
-                    </strong>{' '}
-                    {t.about.p1Rest}
-                  </p>
-                  <p>
-                    {t.about.p2Start}{' '}
-                    <strong className="font-semibold text-navy dark:text-white">
-                      {t.about.p2Role}
-                    </strong>{' '}
-                    {t.about.p2Rest}
-                  </p>
-                  <p>{t.about.p3}</p>
+                  {t.about.paragraphs.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
                 </div>
+
+                <ul className="print-skill-tags mt-7 flex flex-wrap gap-2.5">
+                  {t.about.skillTags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-lg border border-navy/20 bg-gold-soft/75 px-3.5 py-1.5 font-mono text-xs font-medium text-navy transition-colors hover:border-gold/60 dark:border-gold-light/25 dark:bg-navy-deep/80 dark:text-gold-light dark:hover:border-gold-light/55"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="lg:col-span-5 lg:pt-8">
-                <div className="print-summary-card rounded-xl border border-slate-200 bg-surface-alt p-6 dark:border-white/10 dark:bg-dark-card sm:p-8">
-                  <h3 className="text-lg font-bold text-navy dark:text-white">
-                    {t.about.summaryTitle}
-                  </h3>
-
-                  <dl className="mt-5 divide-y divide-slate-200 text-sm dark:divide-white/10">
-                    {t.about.qualifications.map((item) => (
-                      <div key={item.label} className="py-3.5">
-                        <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                          {item.label}
-                        </dt>
-                        <dd className="mt-1.5 leading-relaxed text-slate-700 dark:text-slate-300">
-                          {item.value}
-                        </dd>
+              <div className="print-principles-list space-y-4 lg:col-span-5">
+                {t.about.principles.map((principle) => {
+                  const Icon =
+                    principle.id === 'clarity'
+                      ? Sparkles
+                      : principle.id === 'detail'
+                        ? Focus
+                        : Layers;
+                  const badgeTone =
+                    principle.id === 'clarity'
+                      ? 'bg-navy/10 text-navy dark:bg-navy-light/30 dark:text-gold-light'
+                      : principle.id === 'detail'
+                        ? 'bg-gold/15 text-navy-light dark:bg-gold/20 dark:text-gold-light'
+                        : 'bg-coral/12 text-gold-dark dark:bg-coral/20 dark:text-coral-light';
+                  return (
+                    <article
+                      key={principle.id}
+                      className="print-principle-card flex items-start gap-4 rounded-xl border border-slate-200/90 bg-surface-alt/80 p-5 transition-colors hover:border-gold/45 dark:border-white/10 dark:bg-dark-card/90 dark:hover:border-gold-light/35"
+                    >
+                      <div
+                        className={`print-principle-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${badgeTone}`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                    ))}
-                    <div className="py-3.5">
-                      <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                        {t.about.softwareLabel}
-                      </dt>
-                      <dd className="mt-1.5 leading-relaxed text-slate-700 dark:text-slate-300">
-                        {SOFTWARE_LIST.join(' · ')}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
+                      <div className="min-w-0">
+                        <h3 className="text-[15px] font-bold leading-snug text-navy dark:text-white">
+                          {principle.title}
+                        </h3>
+                        <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+                          {principle.desc}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Aplikasi & Perangkat Lunak */}
+        <section
+          id="aplikasi"
+          aria-label={t.apps.kicker}
+          className="print-apps-band border-t border-slate-200 bg-surface-alt/70 py-12 dark:border-white/10 dark:bg-dark-surface/60 lg:py-14"
+        >
+          <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <p className="print-kicker text-xs font-semibold text-gold-dark dark:text-gold-light">
+                {t.apps.kicker}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{t.apps.note}</p>
+            </div>
+
+            <ul className="print-apps-grid mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 xl:grid-cols-8">
+              {CREATIVE_APPS.map((app) => (
+                <li
+                  key={app.name}
+                  className="app-logo-card print-app-card flex flex-col items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3 py-4 text-center dark:border-white/10 dark:bg-dark-card"
+                >
+                  <img
+                    src={app.src}
+                    alt={app.name}
+                    className="h-10 w-10 object-contain"
+                    loading="lazy"
+                  />
+                  <span className="text-xs font-semibold leading-tight text-navy dark:text-slate-200">
+                    {app.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
